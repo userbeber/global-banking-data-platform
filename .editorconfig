@@ -1,0 +1,17 @@
+# Declare the EditorConfig format version.
+root = true
+
+# Apply UTF-8 encoding and consistent line endings to all files.
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+# Use spaces for indentation in common source and configuration files.
+[*.{py,sh,yml,yaml,toml,tf,sql,md}]
+indent_style = space
+indent_size = 2
+
+# Use four spaces for Python source files.
+[*.py]
+indent_size = 4

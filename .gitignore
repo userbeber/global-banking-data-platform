@@ -1,0 +1,63 @@
+# Ignore Python bytecode caches.
+__pycache__/
+# Ignore compiled Python files.
+*.py[cod]
+# Ignore local Python virtual environments.
+.venv/
+venv/
+# Ignore local environment files that may contain secrets.
+.env
+.env.*
+!.env.example
+# Ignore local data and generated files.
+data/raw/
+data/processed/
+data/warehouse/
+artifacts/
+logs/
+# Ignore local database files.
+*.db
+*.sqlite
+*.sqlite3
+# Ignore editor and operating-system files.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Ignore Terraform working directories and state files.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# Ignore test and coverage outputs.
+.pytest_cache/
+.coverage
+htmlcov/
+# Ignore local container overrides.
+docker-compose.override.yaml
+compose.override.yaml
+
+# Python virtual environment.
+.venv/
+
+# Python compiled files.
+__pycache__/
+*.py[cod]
+
+# Python testing and linting caches.
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment variables and secrets.
+.env
+.env.*
+!.env.example
+
+# Terraform provider cache and local state.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
