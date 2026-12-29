@@ -1,0 +1,22 @@
+flowchart TD
+    REF[Reference and Market Data]
+    PARTY[Party and Customer]
+    ACCT[Accounts and Deposits]
+    PAY[Payments]
+    CRIME[Financial Crime]
+    CREDIT[Lending and Credit]
+    FIN[Finance and Ledger]
+    ANALYTICS[Enterprise Analytics]
+    REF --> PARTY
+    REF --> ACCT
+    REF --> PAY
+    PARTY --> ACCT
+    ACCT --> PAY
+    PAY --> CRIME
+    PARTY --> CRIME
+    PARTY --> CREDIT
+    PAY --> FIN
+    FIN --> ANALYTICS
+    CRIME --> ANALYTICS
+    CREDIT --> ANALYTICS
+    PARTY --> ANALYTICS

@@ -1,0 +1,51 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_PAYMENT : date_key
+    DIM_CUSTOMER ||--o{ FACT_PAYMENT : customer_sk
+    DIM_ACCOUNT ||--o{ FACT_PAYMENT : account_sk
+    DIM_DATE ||--o{ FACT_ACCOUNT_DAILY_BALANCE : date_key
+    DIM_ACCOUNT ||--o{ FACT_ACCOUNT_DAILY_BALANCE : account_sk
+    DIM_DATE ||--o{ FACT_LEDGER_LINE : date_key
+    DIM_CURRENCY ||--o{ FACT_LEDGER_LINE : currency_sk
+    DIM_DATE {
+        int date_key PK
+        date calendar_date
+        int year_number
+        int month_number
+    }
+    DIM_CUSTOMER {
+        bigint customer_sk PK
+        uuid customer_id
+        datetime valid_from
+        datetime valid_to
+        boolean is_current
+    }
+    DIM_ACCOUNT {
+        bigint account_sk PK
+        uuid account_id
+        string product_code
+        string currency_code
+    }
+    FACT_PAYMENT {
+        bigint payment_fact_sk PK
+        uuid payment_id
+        int date_key FK
+        bigint customer_sk FK
+        decimal payment_amount
+    }
+    FACT_ACCOUNT_DAILY_BALANCE {
+        bigint balance_fact_sk PK
+        bigint account_sk FK
+        int date_key FK
+        decimal closing_balance
+    }
+    FACT_LEDGER_LINE {
+        bigint ledger_fact_sk PK
+        uuid journal_line_id
+        int date_key FK
+        decimal debit_amount
+        decimal credit_amount
+    }
+    DIM_CURRENCY {
+        bigint currency_sk PK
+        string currency_code
+    }

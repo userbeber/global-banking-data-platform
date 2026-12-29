@@ -1,0 +1,14 @@
+erDiagram
+    PARTY ||--o| CUSTOMER : may_become
+    CUSTOMER ||--o{ LOAN_FACILITY : holds
+    CUSTOMER ||--o{ PAYMENT : initiates
+    PARTY ||--o{ ACCOUNT_PARTY_RELATIONSHIP : participates_in
+    ACCOUNT ||--o{ ACCOUNT_PARTY_RELATIONSHIP : has
+    ACCOUNT ||--o{ PAYMENT : debited_by
+    PAYMENT ||--o{ PAYMENT_EVENT : has_history
+    PAYMENT ||--o{ FRAUD_ALERT : may_generate
+    PAYMENT ||--o{ AML_CASE_PAYMENT : may_be_evidence_for
+    AML_CASE ||--o{ AML_CASE_PAYMENT : contains
+    LEDGER_JOURNAL ||--|{ LEDGER_JOURNAL_LINE : contains
+    CURRENCY ||--o{ ACCOUNT : denominates
+    CURRENCY ||--o{ FX_RATE : base_or_quote

@@ -1,0 +1,45 @@
+erDiagram
+    PARTY {
+        uuid party_id PK
+        string source_system
+        string source_party_key
+        string party_type
+    }
+    CUSTOMER {
+        uuid customer_id PK
+        uuid party_id FK
+        string segment_code
+        string risk_tier
+    }
+    ACCOUNT {
+        uuid account_id PK
+        string source_system
+        string source_account_key
+        string currency_code FK
+    }
+    ACCOUNT_PARTY_RELATIONSHIP {
+        uuid relationship_id PK
+        uuid account_id FK
+        uuid party_id FK
+        datetime valid_from
+        datetime valid_to
+    }
+    PAYMENT {
+        uuid payment_id PK
+        uuid customer_id FK
+        uuid debit_account_id FK
+        decimal amount
+        string currency_code FK
+    }
+    PAYMENT_EVENT {
+        uuid payment_event_id PK
+        uuid payment_id FK
+        datetime event_at
+        datetime ingested_at
+    }
+    PARTY ||--o| CUSTOMER : represented_by
+    PARTY ||--o{ ACCOUNT_PARTY_RELATIONSHIP : linked
+    ACCOUNT ||--o{ ACCOUNT_PARTY_RELATIONSHIP : linked
+    CUSTOMER ||--o{ PAYMENT : initiates
+    ACCOUNT ||--o{ PAYMENT : debited
+    PAYMENT ||--o{ PAYMENT_EVENT : lifecycle
