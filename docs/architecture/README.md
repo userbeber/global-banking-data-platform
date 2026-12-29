@@ -1,5 +1,13 @@
-# Architecture documentation
+# Enterprise Architecture Documentation
 
-This directory will contain versioned architecture diagrams and supporting explanations for the business, data, application/integration, cloud, security, network, analytics, ML/AI, and disaster-recovery views.
+This folder contains the Stage 9 architecture baseline for the Global Banking Group data platform.
 
-Diagrams will be maintained as editable source (for example Mermaid or PlantUML) where practical so recruiters can inspect how they were produced.
+Read the documents in numerical order. The architecture is a set of connected views, not fifteen unrelated designs. The target architecture must satisfy the business goals, use cases, data product contracts, requirements and service objectives established in Stages 1–8.
+
+**Status rule:** each component is labelled target, local implemented, AWS reference or optional. A diagram is not implementation evidence.
+
+## Diagram source standard
+
+Architecture diagrams should be maintained as editable Mermaid or PlantUML source wherever practical. This allows reviewers to inspect, version, reproduce and modify architectural decisions rather than relying exclusively on static images.
+
+Every diagram must identify its scope, major components, data flows, security boundaries and deployment status.
