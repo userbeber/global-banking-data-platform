@@ -1,0 +1,2 @@
+# DuckDB provides a lightweight local SQL engine for the Parquet proof of concept.
+duckdb>=2.0,<3

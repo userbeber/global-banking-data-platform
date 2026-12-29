@@ -1,0 +1,61 @@
+flowchart LR
+    subgraph Sources[Banking source systems]
+        CORE[Core Banking / CDC]
+        PAY[Payment events / APIs]
+        CRM[CRM / batch]
+        RISK[Fraud, AML and Credit]
+        FIN[Ledger and Finance]
+    end
+
+    subgraph Capture[Capture and orchestration]
+        DMS[AWS DMS where supported]
+        MSK[Amazon MSK / event bus]
+        BATCH[Controlled batch/API ingestion]
+        ORCH[MWAA / workflow orchestration]
+    end
+
+    subgraph Lake[Amazon S3 Lakehouse]
+        BRONZE[Bronze Iceberg tables / raw evidence]
+        SILVER[Silver Iceberg tables / conformed]
+        GOLD[Gold Iceberg tables / data products]
+        META[Iceberg metadata and snapshots]
+    end
+
+    subgraph Platform[Catalog, compute and governance]
+        GLUE[Glue Data Catalog]
+        SPARK[Glue Spark / EMR Spark]
+        LF[Lake Formation / IAM / KMS]
+        OBS[CloudWatch / CloudTrail / lineage]
+    end
+
+    subgraph Consumers[Consumers]
+        ATHENA[Athena SQL]
+        REDSHIFT[Optional Redshift serving]
+        ML[SageMaker / ML]
+        BI[BI and regulatory reports]
+    end
+
+    CORE --> DMS
+    PAY --> MSK
+    CRM --> BATCH
+    RISK --> MSK
+    FIN --> BATCH
+    DMS --> BRONZE
+    MSK --> BRONZE
+    BATCH --> BRONZE
+    ORCH --> SPARK
+    BRONZE --> SPARK
+    SPARK --> SILVER
+    SILVER --> SPARK
+    SPARK --> GOLD
+    BRONZE --- META
+    SILVER --- META
+    GOLD --- META
+    GLUE --- META
+    LF -. policies .-> GLUE
+    LF -. policies .-> Lake
+    OBS -. telemetry .-> Platform
+    GOLD --> ATHENA
+    GOLD --> REDSHIFT
+    GOLD --> ML
+    ATHENA --> BI

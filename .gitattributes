@@ -1,0 +1,24 @@
+# Enforce Unix line endings for Markdown documentation.
+*.md text eol=lf
+
+# Enforce Unix line endings for CSV data.
+*.csv text eol=lf
+
+# Enforce Unix line endings for Python source code.
+*.py text eol=lf
+
+# Enforce Unix line endings for SQL scripts.
+*.sql text eol=lf
+
+# Enforce Unix line endings for Bash scripts.
+*.sh text eol=lf
+
+# Enforce Unix line endings for Mermaid diagrams.
+*.mmd text eol=lf
+
+# Enforce Unix line endings for JSON files.
+*.json text eol=lf
+
+# Enforce Unix line endings for YAML configuration files.
+*.yaml text eol=lf
+*.yml text eol=lf
