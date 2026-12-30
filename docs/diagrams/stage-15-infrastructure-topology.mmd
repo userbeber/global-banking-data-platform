@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph Host["Windows 11 / Ubuntu WSL2 developer environment"]
+    Docker[Docker Engine and Compose]
+    PG[(Existing PostgreSQL 16<br/>host port 5433)]
+    subgraph Local["Stage 15 optional local services"]
+      S3[(SeaweedFS S3<br/>127.0.0.1:8333)]
+      RP[(Single Redpanda broker<br/>localhost:19092)]
+      SR[Schema Registry<br/>127.0.0.1:18081]
+    end
+    Repo[Git repository and scripts]
+  end
+  App[Stage 16 Python ingestion and transformation code]
+  Terraform[Terraform AWS reference<br/>resources disabled by default]
+  AWS[AWS target architecture<br/>not deployed]
+  Docker --> S3
+  Docker --> RP
+  RP --> SR
+  App --> S3
+  App --> RP
+  App --> PG
+  Repo --> Docker
+  Repo --> Terraform
+  Terraform -. authorized future deployment only .-> AWS

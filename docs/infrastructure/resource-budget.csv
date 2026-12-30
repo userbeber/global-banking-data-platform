@@ -1,0 +1,6 @@
+component,memory_limit,cpu_limit,activation,resource_notes
+Existing PostgreSQL,512 MiB,1.0,Already running,Do not modify existing container or volume
+SeaweedFS,768 MiB,0.75,Explicit storage profile,Start independently; stop when unused
+Redpanda,1536 MiB,1.0,Explicit streaming profile,Start independently; one broker only
+Python and DuckDB,Small configurable workload,Host dependent,Manual execution,Use small synthetic datasets
+Airflow and Spark clusters,Deferred,Deferred,Not enabled in Stage 15,Add only after resource assessment

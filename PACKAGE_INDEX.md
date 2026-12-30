@@ -1,19 +1,21 @@
-# Stage 14 Package Index
+# Stage 15 Package Index
 
 | Path | Purpose |
 |---|---|
-| `docs/data-governance/` | Governance, metadata, security, privacy, quality, observability and FinOps design |
-| `docs/data-governance/governance-control-catalog.csv` | Accountable governance and control register |
-| `docs/data-governance/data-classification-register.csv` | Dataset classification and handling requirements |
-| `docs/data-governance/data-product-ownership-register.csv` | Ownership and stewardship for the seven data products |
-| `docs/data-governance/data-quality-rule-catalog.csv` | Data quality rules, dimensions, severity and remediation |
-| `docs/data-governance/observability-sli-catalog.csv` | Pipeline and data-product service indicators |
-| `docs/data-governance/finops-cost-allocation-register.csv` | Cost attribution, budgets and unit-cost measures |
-| `docs/data-governance/access-control-matrix.csv` | Role-to-data access design |
-| `docs/diagrams/` | Editable Mermaid governance, metadata, quality and FinOps diagrams |
-| `docs/adr/0015-enterprise-data-governance-and-control-plane.md` | Architecture decision record |
-| `docs/roadmap/stage-13-package-index.md` | Preserved Stage 13 package index |
-| `docs/roadmap/stage-14-acceptance-criteria.md` | Stage completion and review criteria |
-| `README_STAGE_14.md` | Installation, scope, validation and handoff guide |
+| `infra/local/compose.yaml` | Profile-based local infrastructure: SeaweedFS S3 endpoint and Redpanda broker |
+| `infra/local/.env.example` | Local-only configuration template |
+| `infra/local/.gitignore` | Excludes local environment secrets |
+| `infra/terraform/aws-reference/` | Disabled-by-default AWS S3 foundation reference |
+| `scripts/infra/` | Safe start, stop and validation commands |
+| `docs/infrastructure/` | Infrastructure build, security, operations and recovery documentation |
+| `docs/infrastructure/local-service-catalog.csv` | Local service, port and resource inventory |
+| `docs/infrastructure/resource-budget.csv` | Conservative resource budgets for this laptop |
+| `docs/diagrams/stage-15-infrastructure-topology.mmd` | Editable local and AWS infrastructure topology |
+| `docs/diagrams/stage-15-network-boundaries.mmd` | Editable network and trust-boundary diagram |
+| `docs/diagrams/stage-15-storage-and-streaming-path.mmd` | Editable storage and streaming data path |
+| `docs/adr/0016-local-first-infrastructure-foundation.md` | Architecture Decision Record |
+| `docs/roadmap/stage-14-package-index.md` | Preserved Stage 14 package index |
+| `docs/roadmap/stage-15-acceptance-criteria.md` | Stage completion criteria |
+| `README_STAGE_15.md` | Installation, safe operating sequence and handoff guide |
 
-Stage 14 is a design deliverable. It does not claim that enterprise governance, security, catalog, monitoring or cloud controls are deployed or certified.
+Local services are development infrastructure only. AWS resources are disabled by default. Existing PostgreSQL services and volumes are not modified.

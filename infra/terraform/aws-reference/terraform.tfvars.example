@@ -1,0 +1,8 @@
+# Keep AWS resource creation disabled until a separate approval exists.
+enable_aws_resources = false
+
+# Select a reviewed AWS region for a future authorized deployment.
+aws_region = "us-east-1"
+
+# Replace the suffix with a globally unique value before any authorized apply.
+bucket_name_suffix = "replace-before-apply"

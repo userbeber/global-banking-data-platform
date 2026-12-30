@@ -1,0 +1,15 @@
+flowchart LR
+  Producer[Synthetic payment producer]
+  Contract[Stage 12 payment-event contract]
+  Broker[Redpanda Kafka API]
+  Consumer[Stage 16 ingestion consumer]
+  Bronze[S3 Bronze prefix]
+  Silver[S3 Silver prefix]
+  Gold[S3 Gold prefix]
+  Quarantine[S3 Quarantine prefix]
+  PG[(Existing PostgreSQL<br/>reference and operational data)]
+  Producer --> Contract --> Broker --> Consumer
+  Consumer -->|Valid event| Bronze
+  Consumer -->|Invalid or rejected| Quarantine
+  Bronze --> Silver --> Gold
+  PG -. lookup/reference data in Stage 16 .-> Consumer

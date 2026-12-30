@@ -1,0 +1,5 @@
+# Exclude the private local environment file.
+.env
+
+# Exclude local service logs.
+*.log

@@ -1,0 +1,6 @@
+service_id,service,container_name,profile,host_endpoint,container_endpoint,resource_cap,persistence,notes
+INF-001,SeaweedFS S3 object storage,gbg-seaweedfs,storage,http://127.0.0.1:8333,http://seaweedfs:8333,768 MiB / 0.75 CPU,gbg-seaweedfs-data,Single-node local development only
+INF-002,Redpanda Kafka-compatible broker,gbg-redpanda,streaming,localhost:19092,redpanda:9092,1536 MiB / 1 CPU,gbg-redpanda-data,Single broker local development only
+INF-003,Redpanda Schema Registry,gbg-redpanda,streaming,http://127.0.0.1:18081,http://redpanda:8081,Shared with Redpanda,gbg-redpanda-data,No separate container
+INF-004,Redpanda HTTP Proxy,gbg-redpanda,streaming,http://127.0.0.1:18082,http://redpanda:8082,Shared with Redpanda,gbg-redpanda-data,Optional interface
+INF-005,PostgreSQL existing service,bank-postgres,Existing service,127.0.0.1:5433,Existing container endpoint,512 MiB / 1 CPU,bank-postgres-data,Not managed by Stage 15 Compose

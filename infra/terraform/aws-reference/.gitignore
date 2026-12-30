@@ -1,0 +1,14 @@
+# Exclude downloaded Terraform providers.
+.terraform/
+
+# Exclude Terraform state and state backups.
+*.tfstate
+*.tfstate.*
+
+# Exclude saved plans and crash logs.
+*.tfplan
+crash.log
+
+# Exclude private variable files while keeping the example.
+*.auto.tfvars
+terraform.tfvars

@@ -1,0 +1,109 @@
+# Define a stable Compose project name for the local banking infrastructure.
+name: global-banking-local-infrastructure
+
+# Define only optional profile-based services; plain `docker compose up` starts nothing.
+services:
+  # Define the S3-compatible local object store.
+  seaweedfs:
+    # Give the container a stable name for helper scripts.
+    container_name: gbg-seaweedfs
+    # Pin the image version used by this development package.
+    image: ${SEAWEEDFS_IMAGE:-chrislusf/seaweedfs:4.59}
+    # Require explicit activation of the storage profile.
+    profiles: ["storage"]
+    # Start SeaweedFS in single-node mini mode with its data directory on the mounted volume.
+    command:
+      - "mini"
+      - "-dir=/data"
+      - "-ip.bind=0.0.0.0"
+      # Keep the unauthenticated Admin interface loopback-bound.
+      - "-admin.allowInsecureBind=false"
+      # Keep the unauthenticated WebDAV interface loopback-bound.
+      - "-webdav.allowInsecureBind=false"
+
+    # Pass local-only S3 credentials and the default development bucket.
+    environment:
+      AWS_ACCESS_KEY_ID: ${SEAWEEDFS_ACCESS_KEY:-gbg-local-access}
+      AWS_SECRET_ACCESS_KEY: ${SEAWEEDFS_SECRET_KEY:-replace-with-local-random-secret}
+      S3_BUCKET: ${S3_BUCKET:-banking-lakehouse}
+    # Bind the S3 API to loopback on the Windows/WSL host only.
+    ports:
+      - "127.0.0.1:8333:8333"
+    # Persist local object data in a project-specific named volume.
+    volumes:
+      - seaweedfs-data:/data
+    # Bound memory and CPU consumption for the laptop.
+    mem_limit: 768m
+    cpus: 0.75
+    # Restart the local service after a daemon restart unless manually stopped.
+    restart: unless-stopped
+    # Attach the service to the isolated project network.
+    networks:
+      - data-platform
+
+  # Define one Kafka-compatible development broker.
+  redpanda:
+    # Give the container a stable name for helper scripts.
+    container_name: gbg-redpanda
+    # Pin the broker image version documented by Redpanda's current single-broker lab.
+    image: docker.redpanda.com/redpandadata/redpanda:v26.3.2
+    # Require explicit activation of the streaming profile.
+    profiles: ["streaming"]
+    # Configure a single-node developer broker and local/external listener addresses.
+    command:
+      - redpanda
+      - start
+      - --kafka-addr
+      - internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr
+      - internal://redpanda:9092,external://localhost:19092
+      - --pandaproxy-addr
+      - internal://0.0.0.0:8082,external://0.0.0.0:18082
+      - --advertise-pandaproxy-addr
+      - internal://redpanda:8082,external://localhost:18082
+      - --schema-registry-addr
+      - internal://0.0.0.0:8081,external://0.0.0.0:18081
+      - --rpc-addr
+      - redpanda:33145
+      - --advertise-rpc-addr
+      - redpanda:33145
+      - --mode
+      - dev-container
+      - --smp
+      - "1"
+      - --memory
+      - 1G
+      - --reserve-memory
+      - 0M
+      - --default-log-level=info
+    # Publish only the host Kafka, Schema Registry and HTTP Proxy ports on loopback.
+    ports:
+      - "127.0.0.1:19092:19092"
+      - "127.0.0.1:18081:18081"
+      - "127.0.0.1:18082:18082"
+    # Persist broker state independently of the existing PostgreSQL volume.
+    volumes:
+      - redpanda-data:/var/lib/redpanda/data
+    # Bound memory and CPU consumption for the laptop.
+    mem_limit: 1536m
+    cpus: 1.0
+    # Restart the local broker after a daemon restart unless manually stopped.
+    restart: unless-stopped
+    # Attach the broker to the isolated project network.
+    networks:
+      - data-platform
+
+# Declare local-only persistent volumes.
+volumes:
+  # Store SeaweedFS object data.
+  seaweedfs-data:
+    name: gbg-seaweedfs-data
+  # Store Redpanda broker data.
+  redpanda-data:
+    name: gbg-redpanda-data
+
+# Declare the private bridge network for Stage 15 services.
+networks:
+  data-platform:
+    name: gbg-local-data-platform
+    driver: bridge

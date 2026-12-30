@@ -1,0 +1,20 @@
+flowchart LR
+  Host[WSL host applications]
+  subgraph Loopback["Host loopback bindings only"]
+    S3[S3 API :8333]
+    Kafka[Kafka API :19092]
+    Schema[Schema Registry :18081]
+    Proxy[HTTP Proxy :18082]
+  end
+  subgraph Compose["Isolated Compose bridge network"]
+    Seaweed[seaweedfs:8333]
+    Redpanda[redpanda:9092]
+  end
+  PG[Existing PostgreSQL :5433<br/>separate Compose project]
+  Host --> S3 --> Seaweed
+  Host --> Kafka --> Redpanda
+  Host --> Schema
+  Host --> Proxy
+  Host --> PG
+  Seaweed -. not connected to existing DB .- PG
+  Redpanda -. not connected to existing DB .- PG
