@@ -1,0 +1,14 @@
+{
+  "event_id": "evt-2026-000001",
+  "event_type": "PAYMENT_SETTLED",
+  "schema_version": 2,
+  "occurred_at": "2026-12-29T10:15:30Z",
+  "payment_id": "pay-100001",
+  "customer_id": "cust-1001",
+  "amount_minor_units": 12550,
+  "currency_code": "EUR",
+  "country_code": "FR",
+  "source_system": "payment-simulator",
+  "payment_rail": "SEPA",
+  "correlation_id": "corr-100001"
+}

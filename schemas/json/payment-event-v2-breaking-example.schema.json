@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.global-banking.example/payment-event/v2-breaking-example",
+  "title": "Global Banking Payment Event v2",
+  "description": "Compatible additive evolution of v1; two optional fields were added and v1 fields retain their meaning and types.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "occurred_at",
+    "payment_id",
+    "customer_id",
+    "amount_minor_units",
+    "currency_code",
+    "country_code",
+    "source_system",
+    "payment_rail"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique immutable identifier for this event."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "PAYMENT_INITIATED",
+        "PAYMENT_SETTLED",
+        "PAYMENT_REJECTED"
+      ],
+      "description": "Business event represented by this message."
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Major contract schema version carried by the producer."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC event time in RFC 3339 date-time form."
+    },
+    "payment_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable payment identifier in the payment domain."
+    },
+    "customer_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pseudonymous customer identifier; never a direct identity attribute."
+    },
+    "amount_minor_units": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency_code": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 alphabetic currency code."
+    },
+    "country_code": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 country code associated with processing."
+    },
+    "source_system": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Registered source-system identifier."
+    },
+    "payment_rail": {
+      "type": "string",
+      "enum": [
+        "SWIFT",
+        "SEPA",
+        "FASTER_PAYMENTS",
+        "ACH",
+        "INTERNAL"
+      ],
+      "description": "Optional normalized payment rail. Added in v2."
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional end-to-end trace identifier. Added in v2."
+    }
+  }
+}
