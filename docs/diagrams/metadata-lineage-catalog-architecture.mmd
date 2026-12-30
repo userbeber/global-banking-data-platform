@@ -1,0 +1,25 @@
+flowchart LR
+  Source[Source Systems]
+  Contract[Stage 12 Data Contracts]
+  Ingest[Ingestion and CDC]
+  Bronze[Bronze]
+  Silver[Silver]
+  Gold[Gold]
+  Product[Published Data Products]
+  Catalog[Metadata Catalog]
+  Glossary[Business Glossary]
+  Lineage[Technical Lineage]
+  Class[Classification and Retention]
+  Owner[Ownership and Stewardship]
+  Source --> Ingest --> Bronze --> Silver --> Gold --> Product
+  Contract --> Ingest
+  Source -. metadata .-> Catalog
+  Ingest -. metadata .-> Catalog
+  Bronze -. schema and stats .-> Catalog
+  Silver -. lineage .-> Catalog
+  Gold -. lineage .-> Catalog
+  Product -. contract and consumer .-> Catalog
+  Glossary --> Catalog
+  Lineage --> Catalog
+  Class --> Catalog
+  Owner --> Catalog

@@ -1,0 +1,18 @@
+control_id,control_domain,control_statement,scope,accountable_owner_role,enforcement_point,test_or_evidence,severity,review_frequency
+GOV-001,Ownership,Every critical data asset has an accountable owner and steward,All critical assets,Data Domain Owner,Catalog/onboarding gate,Owner metadata completeness report,Critical,Quarterly
+GOV-002,Metadata,Required business and technical metadata is maintained,All published assets,Data Steward,Catalog/pull request gate,Metadata validation result,High,Quarterly
+GOV-003,Classification,Datasets and sensitive fields have approved classification,All ingested and published assets,Data Domain Owner,Ingestion/onboarding gate,Classification register and approval,Critical,On change
+SEC-001,Identity,Human and workload identities are unique and least-privileged,All environments,Security Owner,Identity provider and policy layer,Access review and policy test,Critical,Quarterly
+SEC-002,Secrets,Secrets are not committed to source control or logs,All repositories and workloads,Platform Owner,CI secret scanning and runtime secret store,Secret scan report,Critical,Every change
+SEC-003,Encryption,Approved encryption is applied in transit and at rest,Restricted/confidential assets,Security Owner,Network and storage control,Configuration evidence,Critical,Continuous
+PRV-001,Purpose,Processing purpose and approved use are recorded,Personal data assets,Privacy Lead,Onboarding and product approval,Purpose register and assessment reference,Critical,On change
+PRV-002,Minimization,Only approved necessary fields are ingested and exposed,Personal data assets,Data Product Owner,Source mapping and publication gate,Field-level review,High,On change
+PRV-003,Retention,Retention and disposition rules are approved before production use,Retained data assets,Records Management Owner,Lifecycle policy,Approved schedule and deletion evidence,Critical,Annual/on change
+DQ-001,Quality,Critical quality rules are tested before product publication,Critical products,Data Product Owner,Gold/publication gate,Quality test report,Critical,Every run
+DQ-002,Integrity,Ledger and payment controls reconcile within approved tolerances,Financial datasets,Finance Data Owner,Transformation/reconciliation gate,Control totals and exception report,Critical,Every run
+OBS-001,Observability,"Critical pipelines emit run, freshness and failure telemetry",Critical pipelines,Platform Owner,Pipeline runtime,Dashboard and alert test,High,Continuous
+OBS-002,Incident,"Incidents have severity, owner, runbook and recovery evidence",Critical products,Operations Owner,Incident process,Incident record and postmortem,High,Per incident
+FIN-001,Cost,"Spend is tagged to environment, owner and product/workload",Cloud/platform resources,FinOps Owner,Provisioning policy,Tag coverage report,Medium,Monthly
+FIN-002,Budget,Budgets and anomaly alerts exist for material workloads,Material workloads,FinOps Owner,Billing/monitoring platform,Budget and alert test,High,Monthly
+AUD-001,Evidence,Control execution and exceptions produce attributable evidence,All critical controls,Control Owner,Evidence repository,Evidence completeness review,High,Quarterly
+CHG-001,Change,Material schema or policy changes include impact analysis and approval,Shared contracts and governed assets,Data Product Owner,Pull request/release gate,Change record and test results,High,Every change

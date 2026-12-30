@@ -1,0 +1,11 @@
+sli_id,scope,indicator,measurement_definition,owner_role,target_source,alert_condition,response
+SLI-001,Pipeline,Run success rate,Successful eligible runs / total eligible runs over agreed window,Pipeline Owner,Stage 7 or approved pipeline SLO,Approved error budget burn or repeated failed run,Open incident and follow runbook
+SLI-002,Streaming pipeline,Consumer lag,Difference between latest available source offset/event time and processed position,Streaming Platform Owner,Approved product freshness objective,Lag predicts breach of approved objective,Scale/repair consumer; inspect partition skew
+SLI-003,Data product,Freshness,Publication timestamp compared with agreed business as-of/freshness rule,Data Product Owner,Stage 7 / product specification,Projected or actual freshness breach,Mark degraded; notify consumers
+SLI-004,Data product,Completeness,Observed required records/fields compared with expected control population,Data Steward,Approved data quality rule,Critical completeness rule fails,Quarantine or hold publication
+SLI-005,Data product,Validity,Records passing approved semantic rules / evaluated records,Data Steward,Quality rule catalog,Critical invalid-value threshold breached,"Quarantine, remediate, replay"
+SLI-006,Financial product,Reconciliation,Difference between source and target control totals under approved dimensions,Finance Data Owner,Finance-approved tolerance,Any critical unexplained difference,Block publication and investigate
+SLI-007,Platform,Resource saturation,"CPU, memory, storage and I/O utilization by bounded workload",Platform Owner,Capacity plan,Sustained threshold or exhaustion risk,"Throttle, resize or reschedule"
+SLI-008,Access/security,Denied and anomalous access,Policy denials and unusual access patterns by identity and asset,Security Owner,Security monitoring policy,High-risk pattern or suspected compromise,Security incident workflow
+SLI-009,Pipeline,Processing latency,Event or batch start time to successful product-ready completion,Pipeline Owner,Approved latency objective,Forecast or actual breach,Inspect bottleneck and recovery options
+SLI-010,FinOps,Unit cost,Approved workload cost divided by an agreed processing/output unit,FinOps Owner,Approved budget/unit economics target,Unexpected increase or budget anomaly,"Investigate volume, compute, storage and query changes"

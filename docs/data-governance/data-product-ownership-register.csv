@@ -1,0 +1,8 @@
+product_id,data_product,primary_domain,accountable_owner_role,steward_role,technical_custodian_role,key_consumers,criticality,required_reviews
+DP-001,Customer 360,Customer,Customer Data Product Owner,Customer Data Steward,Customer Platform Engineer,"Servicing, risk, analytics",High,"Ownership, classification, quality, access, lineage"
+DP-002,Payment Intelligence,Payments,Payments Data Product Owner,Payments Data Steward,Payments Platform Engineer,"Operations, finance, analytics",Critical,"Contract, reconciliation, quality, freshness, access"
+DP-003,Fraud Detection Intelligence,Fraud/Risk,Fraud Data Product Owner,Fraud Data Steward,Fraud Platform Engineer,"Fraud operations, risk",Critical,"Feature quality, access, explainability, latency, incident"
+DP-004,AML Investigation Intelligence,Financial Crime,AML Data Product Owner,AML Data Steward,AML Platform Engineer,"AML investigators, compliance",Critical,"Need-to-know access, purpose, retention, lineage, audit"
+DP-005,Credit Risk Intelligence,Credit,Credit Risk Data Product Owner,Credit Data Steward,Credit Platform Engineer,"Credit risk, portfolio management",High,"Feature definition, quality, model/use governance"
+DP-006,Global Financial Consolidation,Finance,Finance Data Product Owner,Finance Data Steward,Finance Platform Engineer,"Finance, treasury, executives",Critical,"Ledger integrity, reconciliation, close controls"
+DP-007,Regulatory Reporting,Regulatory Reporting,Regulatory Reporting Data Product Owner,Regulatory Reporting Data Steward,Reporting Platform Engineer,"Compliance, regulators via approved channels",Critical,"Lineage, sign-off, reconciliation, retention, versioning"

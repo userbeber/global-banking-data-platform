@@ -1,0 +1,21 @@
+flowchart TB
+  Event[Source Events and Batch Data]
+  Validate[Contract and Schema Validation]
+  Bronze[Bronze Capture]
+  Silver[Silver Quality and Standardization]
+  Gold[Gold Business Rules and Reconciliation]
+  Publish[Controlled Product Publication]
+  Metrics[Metrics, Logs, Traces and Data Quality Signals]
+  Alert[Alert and Incident Workflow]
+  Owner[Owner / Steward Remediation]
+  Replay[Approved Idempotent Replay]
+  Event --> Validate
+  Validate -->|Pass| Bronze
+  Validate -->|Fail| Alert
+  Bronze --> Silver --> Gold --> Publish
+  Bronze -. telemetry .-> Metrics
+  Silver -. telemetry .-> Metrics
+  Gold -. telemetry .-> Metrics
+  Publish -. product SLI .-> Metrics
+  Metrics --> Alert --> Owner --> Replay
+  Replay --> Bronze

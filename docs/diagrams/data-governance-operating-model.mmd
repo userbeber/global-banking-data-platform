@@ -1,0 +1,20 @@
+flowchart TB
+  Council[Enterprise Data Governance Council]
+  Domain[Domain Data Councils]
+  Owner[Data Domain Owners]
+  Steward[Data Stewards]
+  Product[Data Product Owners]
+  Platform[Platform Engineering]
+  Security[Security and Privacy]
+  Risk[Risk, Compliance and Legal]
+  Consumers[Approved Consumers]
+  Council -->|Policy and standards| Domain
+  Domain --> Owner
+  Domain --> Steward
+  Owner --> Product
+  Product -->|Requirements and accountability| Platform
+  Steward -->|Definitions and quality rules| Platform
+  Security -->|Security and privacy guardrails| Platform
+  Risk -->|Independent oversight and obligations| Council
+  Platform -->|Governed products| Consumers
+  Consumers -->|Feedback and incidents| Product

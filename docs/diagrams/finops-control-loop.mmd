@@ -1,0 +1,13 @@
+flowchart LR
+  Workload[Pipeline and Product Workloads]
+  Tags[Owner, Domain, Product and Environment Tags]
+  Meter[Usage and Cost Metering]
+  Allocate[Cost Allocation]
+  Budget[Budget and Forecast]
+  Anomaly[Anomaly Detection]
+  Review[FinOps Review]
+  Action[Rightsizing, Scheduling, Storage and Query Actions]
+  Workload --> Tags --> Meter --> Allocate --> Budget
+  Meter --> Anomaly --> Review
+  Budget --> Review
+  Review --> Action --> Workload

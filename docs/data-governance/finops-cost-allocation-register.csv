@@ -1,0 +1,9 @@
+cost_id,cost_category,allocation_dimension,allocation_method,owner_role,metric,control
+FIN-001,Compute,Product and pipeline,Measured runtime or resource consumption,FinOps Owner,Cost per successful run,Resource labels and budget alert
+FIN-002,Object storage,Domain and product,Stored GB-month attributed by object tags/prefix,Storage Platform Owner,Cost per GB-month,Lifecycle and retention review
+FIN-003,Streaming,Producer/consumer workload,"Throughput, partition and runtime consumption",Streaming Platform Owner,Cost per million events,Lag and idle-capacity review
+FIN-004,Orchestration,Pipeline,Task/run counts or measured orchestration usage,Orchestration Owner,Cost per workflow run,Schedule and retry review
+FIN-005,Observability,Shared platform and product,Telemetry volume or agreed shared allocation,Observability Owner,Cost per monitored workload,Sampling and retention policy review
+FIN-006,Network/egress,Product and consumer,Measured transfer volume by route,Network Owner,Cost per GB transferred,Cross-zone/region flow review
+FIN-007,Shared platform,Domain/product,Documented weighted allocation driver,FinOps Owner,Allocated cost per product,Quarterly allocation-method review
+FIN-008,Local development,Project environment,"Measured local CPU, memory and disk; no cloud cost inference",Platform Owner,Runtime and resource footprint,Keep workloads bounded; distinguish from AWS pricing

@@ -1,0 +1,10 @@
+role,customer_360,payment_intelligence,fraud_detection,aml_investigation,credit_risk,financial_consolidation,regulatory_reporting,approval_or_condition
+Customer Servicing Analyst,Approved masked views,No by default,No,No,No by default,No,No,Business need and owner approval
+Payments Operations Analyst,No by default,Operational view,Limited operational signals,No by default,No,No by default,No,Payments domain approval
+Fraud Investigator,Case-approved attributes,Payment context,Case workspace,No by default,No by default,No,No,Case assignment and need-to-know
+AML Investigator,Case-approved attributes,Payment context,No by default,Case workspace,No by default,No,No,AML case assignment and need-to-know
+Credit Risk Analyst,Approved attributes,Aggregated only,No by default,No,Credit risk views,No by default,No,Credit purpose and owner approval
+Finance Analyst,No by default,Reconciled finance view,No,No,No by default,Finance views,No by default,Finance role and segregation of duties
+Regulatory Reporting Analyst,Approved report fields,Approved report fields,Approved report fields,Approved report fields,Approved report fields,Reconciled finance fields,Controlled report workspace,"Report role, approval and audit"
+Data Engineer,Synthetic/dev by default,Synthetic/dev by default,Synthetic/dev by default,Synthetic/dev by default,Synthetic/dev by default,Synthetic/dev by default,Synthetic/dev by default,"Production access exception, time bound and audited"
+Platform Administrator,Metadata/control plane,Metadata/control plane,Metadata/control plane,Metadata/control plane,Metadata/control plane,Metadata/control plane,Metadata/control plane,Privileged approval; no default business-data use
