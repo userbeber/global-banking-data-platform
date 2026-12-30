@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant P as Payment Producer
+    participant K as Event Transport
+    participant V as Contract Validator
+    participant B as Bronze Evidence
+    participant S as Silver Processor
+    participant F as Fraud Product
+    participant A as AML Feed
+    participant R as Reconciliation
+    P->>K: Publish payment event with contract version
+    K->>V: Deliver event (at-least-once)
+    V->>V: Validate Stage 12 JSON Schema and semantic rules
+    alt Contract valid
+        V->>B: Persist raw event + ingestion metadata
+        B->>S: Process using checkpoint and event identity
+        S->>S: Normalize, deduplicate, enrich, quality-check
+        S->>F: Publish approved fraud features/alert context
+        S-->>A: Emit qualifying AML review candidate
+        R->>B: Compare bounded source and landed event window
+        R->>S: Compare counts and amount totals by currency/state
+    else Contract invalid
+        V->>B: Preserve secure rejected evidence in quarantine
+        V-->>P: Publish rejection metric / producer feedback
+    end
+    Note over F,A: Risk signals support approved workflows; they are not proof of wrongdoing.

@@ -1,0 +1,13 @@
+flowchart TD
+    A[Source readiness and business-date resolution] --> B[Extract customer/account changes]
+    B --> C[Write immutable Bronze snapshot]
+    C --> D[Validate schema and source controls]
+    D --> E[Conform and historize Silver entities]
+    E --> F[Referential and quality checks]
+    F --> G[Build Customer 360 Gold snapshot]
+    G --> H[Freshness and certification gate]
+    H --> I[Publish product version]
+    I --> J[Notify registered consumers]
+    D -->|invalid rows| Q[Quarantine with reason]
+    F -->|critical control fails| X[Block publication and incident]
+    H -->|SLO/quality gate fails| X

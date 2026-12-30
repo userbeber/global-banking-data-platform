@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph SOURCES[Source Domains]
+        S1[Customer / KYC]
+        S2[Accounts / Core Banking]
+        S3[Payments / Settlement]
+        S4[Risk Signals / Case Management]
+        S5[Loans / Credit]
+        S6[General Ledger / FX]
+    end
+    subgraph SILVER[Conformed Silver Domains]
+        C[Customer and Account]
+        P[Payment Lifecycle]
+        R[Risk and Investigation]
+        L[Loan and Facility]
+        J[Journal and FX]
+    end
+    subgraph PRODUCTS[Gold Data Products]
+        D1[Customer 360]
+        D2[Payment Intelligence]
+        D3[Fraud Detection Intelligence]
+        D4[AML Investigation Intelligence]
+        D5[Credit Risk Intelligence]
+        D6[Global Financial Consolidation]
+        D7[Regulatory Reporting]
+    end
+    S1 --> C
+    S2 --> C
+    S2 --> P
+    S3 --> P
+    S4 --> R
+    S5 --> L
+    S6 --> J
+    C --> D1
+    C --> D3
+    C --> D4
+    P --> D2
+    P --> D3
+    P --> D4
+    C --> D5
+    L --> D5
+    J --> D6
+    J --> D7
+    C --> D7
+    P --> D7
+    L --> D7

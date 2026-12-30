@@ -1,0 +1,62 @@
+flowchart LR
+    subgraph SRC[Banking and External Producers]
+        CORE[Core Banking / Accounts]
+        PAY[Payment Gateways / Channels]
+        CUST[CRM / Customer / KYC]
+        LOAN[Loans / Credit]
+        GL[General Ledger]
+        REF[FX / Reference / Approved External Feeds]
+    end
+    subgraph ING[Ingestion and Contract Boundary]
+        CDC[CDC Connectors]
+        EVT[Kafka-compatible Event Transport]
+        BATCH[Batch / File / API Ingestion]
+        CONTRACT[Stage 12 Contract Validation]
+        QUAR[Restricted Quarantine / DLQ]
+    end
+    subgraph LAKE[Lakehouse Data Layers]
+        BRONZE[Bronze: Immutable Source Evidence]
+        SILVER[Silver: Conformed and Validated]
+        GOLD[Gold: Owned Data Products]
+    end
+    subgraph PROC[Processing and Control]
+        SPARK[Spark Batch / Streaming]
+        SQL[Versioned SQL / dbt Models]
+        ORCH[Airflow Workflow Orchestration]
+        DQ[Quality / Reconciliation Gates]
+    end
+    subgraph USE[Consumers]
+        C360[Customer 360]
+        PI[Payment Intelligence]
+        FDI[Fraud Detection Intelligence]
+        AML[AML Investigation Intelligence]
+        CR[Credit Risk Intelligence]
+        FIN[Global Financial Consolidation]
+        REG[Regulatory Reporting]
+    end
+    CORE --> CDC
+    CUST --> CDC
+    PAY --> EVT
+    LOAN --> CDC
+    GL --> BATCH
+    REF --> BATCH
+    CDC --> CONTRACT
+    EVT --> CONTRACT
+    BATCH --> CONTRACT
+    CONTRACT -->|valid| BRONZE
+    CONTRACT -->|invalid| QUAR
+    BRONZE --> SPARK
+    SPARK --> SILVER
+    SILVER --> SQL
+    SQL --> DQ
+    DQ -->|pass| GOLD
+    DQ -->|fail| QUAR
+    ORCH -. schedules .-> BATCH
+    ORCH -. coordinates .-> SPARK
+    GOLD --> C360
+    GOLD --> PI
+    GOLD --> FDI
+    GOLD --> AML
+    GOLD --> CR
+    GOLD --> FIN
+    GOLD --> REG
