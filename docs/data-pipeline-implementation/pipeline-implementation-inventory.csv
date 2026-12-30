@@ -1,0 +1,11 @@
+component_id,component,implementation,control,output
+ST16-001,Contract validation,jsonschema against Stage 12 v1 file,Reject invalid producer payloads and quarantine invalid consumed messages,Validation result and quarantine object
+ST16-002,Event production,confluent-kafka Producer,acks all and idempotent producer,Redpanda topic record
+ST16-003,Event consumption,confluent-kafka Consumer,auto commit disabled and bounded polling,Source message with topic partition offset
+ST16-004,Bronze ingestion,Boto3 S3 client to SeaweedFS,Stable topic partition offset object key,Original JSON object
+ST16-005,Silver transformation,DuckDB SQL,Type normalization and unique event ID check,Silver Parquet
+ST16-006,Gold aggregation,DuckDB SQL,Group totals by currency only,Gold Parquet currency summary
+ST16-007,Quarantine,Boto3 S3 client,Write failure evidence before offset acknowledgement,Quarantine objects
+ST16-008,Run manifest,Python JSON and S3 PutObject,Record run counts and output keys without credentials,Control manifest
+ST16-009,Offset commit,Confluent Kafka Consumer,Commit only after output persistence,Consumer group offset
+ST16-010,Output verification,DuckDB and Boto3 HeadObject,Verify Parquet readback and S3 object existence,Verification result

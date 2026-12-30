@@ -1,0 +1,11 @@
+# Pin the Kafka client with a CPython 3.14 Linux x86-64 wheel.
+confluent-kafka==2.16.1
+
+# Pin the AWS SDK used for the local S3-compatible SeaweedFS endpoint.
+boto3==1.45.9
+
+# Reuse the DuckDB version already installed in the Stage 11 environment.
+duckdb==2.0.1
+
+# Validate messages against the committed Stage 12 JSON Schema.
+jsonschema==4.26.0

@@ -1,0 +1,12 @@
+flowchart TB
+  Topic[Redpanda payment topic]
+  Bronze[Bronze: original event JSON]
+  Quarantine[Quarantine: rejected JSON and error]
+  Silver[Silver: typed, validated payment events]
+  Gold[Gold: payment event totals by currency]
+  Manifest[Control manifest and run evidence]
+  Topic --> Bronze
+  Topic --> Quarantine
+  Bronze --> Silver --> Gold
+  Silver --> Manifest
+  Gold --> Manifest

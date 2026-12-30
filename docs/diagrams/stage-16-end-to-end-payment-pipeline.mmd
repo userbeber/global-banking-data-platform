@@ -1,0 +1,17 @@
+flowchart LR
+  Fixture[Stage 12 JSON fixture]
+  Validate[JSON Schema validation]
+  Producer[Python Kafka producer]
+  Kafka[(Redpanda topic)]
+  Consumer[Bounded Python consumer]
+  Bronze[(S3 Bronze raw JSON)]
+  Silver[DuckDB Silver transformation]
+  SilverP[(Silver Parquet)]
+  Gold[Currency-grouped Gold aggregation]
+  GoldP[(Gold Parquet)]
+  Manifest[Run manifest]
+  Commit[Manual Kafka offset commit]
+  Quarantine[(S3 Quarantine)]
+  Fixture --> Validate --> Producer --> Kafka --> Consumer
+  Consumer -->|Valid| Bronze --> Silver --> SilverP --> Gold --> GoldP --> Manifest --> Commit
+  Consumer -->|Invalid| Quarantine --> Manifest

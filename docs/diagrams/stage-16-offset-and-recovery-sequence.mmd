@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant P as Producer
+  participant K as Redpanda
+  participant C as Consumer
+  participant S as SeaweedFS S3
+  participant D as DuckDB
+  P->>K: Publish contract-valid event
+  K-->>C: Deliver message and source offset
+  C->>C: Validate Stage 12 JSON Schema
+  alt Valid event
+    C->>S: Persist raw Bronze object
+    C->>D: Build Silver and Gold Parquet
+    D-->>C: Return row counts and output files
+    C->>S: Upload Silver, Gold and run manifest
+    S-->>C: Confirm object writes
+    C->>K: Commit offset synchronously
+  else Invalid event
+    C->>S: Persist raw event and validation errors to Quarantine
+    S-->>C: Confirm quarantine write
+    C->>K: Commit offset synchronously
+  end
