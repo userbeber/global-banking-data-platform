@@ -1,0 +1,21 @@
+{
+  "expected_silver_rows": 4,
+  "expected_gold_rows": 3,
+  "expected_totals_by_currency": [
+    {
+      "currency_code": "EUR",
+      "payment_event_count": 2,
+      "total_amount_minor_units": "4000"
+    },
+    {
+      "currency_code": "GBP",
+      "payment_event_count": 1,
+      "total_amount_minor_units": "420"
+    },
+    {
+      "currency_code": "USD",
+      "payment_event_count": 1,
+      "total_amount_minor_units": "9999"
+    }
+  ]
+}

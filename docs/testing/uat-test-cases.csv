@@ -1,0 +1,6 @@
+case_id,business_area,scenario,preconditions,expected_business_result,actual_result,status,evidence_reference,business_owner,decision_date,exceptions
+UAT-PAY-001,Payments,Valid settled payment appears in the correct currency summary,Synthetic payment batch is loaded,Payment appears once and contributes to the correct currency total,,,,,
+UAT-PAY-002,Payments,Duplicate payment event is rejected or dispositioned by approved policy,Duplicate event_id test input is supplied,No duplicate monetary amount is added to Gold,,,,,
+UAT-PAY-003,Finance,Per-currency control totals reconcile,Expected totals and pipeline output are available,EUR USD GBP totals match their independent expected totals,,,,,
+UAT-FRAUD-001,Fraud/AML,Payment data is traceable to source evidence,Source coordinates and run manifest exist,Investigator can trace synthetic alert input to source record,,,,,
+UAT-PLAT-001,Platform,Pipeline failure is visible to operator,Controlled test failure is available,Operator can identify failure and follow runbook,,,,,

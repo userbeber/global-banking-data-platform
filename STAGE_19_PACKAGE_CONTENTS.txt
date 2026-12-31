@@ -1,0 +1,20 @@
+GLOBAL BANKING GROUP — STAGE 19 AUTOMATED TESTING
+
+New files:
+- README_STAGE_19.md
+- STAGE_19_PACKAGE_CONTENTS.txt
+- docs/adr/0020-automated-testing-strategy.md
+- docs/testing/ documentation, testing catalog, requirement traceability and UAT template
+- docs/diagrams/stage-19-testing-pyramid.mmd
+- docs/diagrams/stage-19-test-evidence-flow.mmd
+- docs/roadmap/stage-19-acceptance-criteria.md
+- data/testing/golden/ synthetic payment events and expected aggregates
+- tests/test_stage19_*.py additional regression, data-quality, security and resilience tests
+- scripts/testing/ patch helper, focused runner, optional integration runner, benchmark and package-index updater
+
+Existing source files intentionally patched by scripts/testing/apply-stage19-patches.py:
+- src/global_banking_pipeline/transform.py
+- src/global_banking_pipeline/settings.py
+
+The Stage 18 CI workflow is not changed. It already discovers tests under tests/.
+No .env file, secret, Terraform state, generated Parquet, local database, Docker volume or real banking data is included.

@@ -31,3 +31,11 @@ The pipeline uses synthetic payment events only. PostgreSQL schemas and data are
 - **Key implementation:** `.github/workflows/ci.yml`, `.github/dependabot.yml`, `scripts/ci/`, `src/global_banking_ci/`, `tests/test_stage18_ci_cd.py`.
 - **Decision record:** `docs/adr/0019-ci-cd-github-actions-and-artifact-delivery.md`.
 - **Scope boundary:** Formal releases remain Stage 20; deployment remains Stage 21. No AWS resource creation is performed.
+
+## Stage 19 — Automated Testing
+
+- **Status:** Implementation and local validation complete; final sensitive-file review, GitHub PR checks and review remain pending.
+- **Scope:** Layered automated tests, synthetic golden payment data, data-quality and financial reconciliation checks, security regression, replay-key tests, optional local service integration and bounded performance evidence.
+- **Key implementation:** `tests/test_stage19_*.py`, `data/testing/golden/`, `scripts/testing/`, `docs/testing/`.
+- **Decision record:** `docs/adr/0020-automated-testing-strategy.md`.
+- **Scope boundary:** Formal release management remains Stage 20; deployment remains Stage 21. Production-scale performance, cloud/DR certification and business UAT approval are not inferred from local tests.

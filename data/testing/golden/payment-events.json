@@ -1,0 +1,50 @@
+[
+  {
+    "event_id": "GBG-TST-EVT-0001",
+    "event_type": "PAYMENT_SETTLED",
+    "schema_version": 1,
+    "occurred_at": "2026-12-01T10:00:00Z",
+    "payment_id": "GBG-TST-PAY-0001",
+    "customer_id": "GBG-TST-CUST-0001",
+    "amount_minor_units": 1250,
+    "currency_code": "EUR",
+    "country_code": "CM",
+    "source_system": "GBG_TEST"
+  },
+  {
+    "event_id": "GBG-TST-EVT-0002",
+    "event_type": "PAYMENT_SETTLED",
+    "schema_version": 1,
+    "occurred_at": "2026-12-01T10:01:00Z",
+    "payment_id": "GBG-TST-PAY-0002",
+    "customer_id": "GBG-TST-CUST-0002",
+    "amount_minor_units": 2750,
+    "currency_code": "EUR",
+    "country_code": "FR",
+    "source_system": "GBG_TEST"
+  },
+  {
+    "event_id": "GBG-TST-EVT-0003",
+    "event_type": "PAYMENT_SETTLED",
+    "schema_version": 1,
+    "occurred_at": "2026-12-01T10:02:00Z",
+    "payment_id": "GBG-TST-PAY-0003",
+    "customer_id": "GBG-TST-CUST-0003",
+    "amount_minor_units": 9999,
+    "currency_code": "USD",
+    "country_code": "US",
+    "source_system": "GBG_TEST"
+  },
+  {
+    "event_id": "GBG-TST-EVT-0004",
+    "event_type": "PAYMENT_SETTLED",
+    "schema_version": 1,
+    "occurred_at": "2026-12-01T10:03:00Z",
+    "payment_id": "GBG-TST-PAY-0004",
+    "customer_id": "GBG-TST-CUST-0004",
+    "amount_minor_units": 420,
+    "currency_code": "GBP",
+    "country_code": "GB",
+    "source_system": "GBG_TEST"
+  }
+]

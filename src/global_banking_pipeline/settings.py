@@ -2,7 +2,7 @@
 
 # Import standard-library modules for paths, environment and dataclasses.
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
@@ -25,10 +25,10 @@ class Settings:
     s3_bucket: str
 
     # Store the local S3 access key.
-    s3_access_key: str
+    s3_access_key: str = field(repr=False)
 
     # Store the local S3 secret key.
-    s3_secret_key: str
+    s3_secret_key: str = field(repr=False)
 
     # Store the AWS signing region used by the S3 client.
     s3_region: str
