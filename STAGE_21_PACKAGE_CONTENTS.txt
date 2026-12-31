@@ -1,0 +1,32 @@
+GLOBAL BANKING GROUP — STAGE 21 DEPLOYMENT PACKAGE
+Repository-relative additive overlay; extract at the repository root.
+
+README_STAGE_21.md
+config/deployment/deployment-manifest.template.json
+config/deployment/deployment-policy.json
+config/deployment/environments/local.json
+docs/adr/0022-local-deployment-and-promotion.md
+docs/deployment/01-deployment-architecture.md
+docs/deployment/02-environment-strategy-and-promotion.md
+docs/deployment/03-preflight-and-deployment-gates.md
+docs/deployment/04-local-infrastructure-deployment-runbook.md
+docs/deployment/05-application-deployment-and-smoke-test.md
+docs/deployment/06-health-checks-and-deployment-evidence.md
+docs/deployment/07-rollback-and-recovery.md
+docs/deployment/08-aws-deployment-boundary.md
+docs/deployment/09-deployment-security-and-secrets.md
+docs/deployment/10-operations-and-troubleshooting.md
+docs/deployment/11-production-readiness-gap-register.md
+docs/deployment/12-senior-data-engineer-interview-narrative.md
+docs/diagrams/stage-21-deployment-flow.mmd
+docs/diagrams/stage-21-local-topology.mmd
+docs/roadmap/stage-21-acceptance-criteria.md
+scripts/deployment/deploy-local.sh
+scripts/deployment/rollback-local.sh
+scripts/deployment/smoke-test-local.sh
+scripts/deployment/update-package-index.sh
+scripts/deployment/validate-manifest.py
+scripts/deployment/verify-local.sh
+src/global_banking_deployment/__init__.py
+src/global_banking_deployment/manifest.py
+tests/test_stage21_deployment.py
