@@ -1,5 +1,5 @@
 # Pin the Kafka client with a CPython 3.14 Linux x86-64 wheel.
-confluent-kafka==2.16.1
+confluent-kafka==2.16.2
 
 # Pin the AWS SDK used for the local S3-compatible SeaweedFS endpoint.
 boto3==1.45.9
