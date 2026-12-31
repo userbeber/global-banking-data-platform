@@ -1,0 +1,42 @@
+{
+  "policy_version": 1,
+  "release_source_branch": "main",
+  "tag_prefix": "v",
+  "tag_kind": "annotated",
+  "signed_tags_recommended": true,
+  "tag_mutation_allowed": false,
+  "force_push_allowed": false,
+  "deployment_in_stage": 21,
+  "required_evidence": [
+    "ci",
+    "unit_integration_regression",
+    "data_contracts",
+    "data_quality_reconciliation",
+    "security",
+    "performance",
+    "uat",
+    "infrastructure"
+  ],
+  "required_approval_roles": [
+    "release_manager",
+    "platform_owner",
+    "data_product_owner",
+    "security_owner"
+  ],
+  "forbidden_archive_patterns": [
+    "*.env",
+    "*.tfstate",
+    "*.tfstate.*",
+    "*.pem",
+    "*.key",
+    "id_rsa",
+    ".terraform/",
+    ".venv/",
+    "venv/",
+    "__pycache__/",
+    "*.duckdb",
+    "*.sqlite",
+    "*.db"
+  ],
+  "data_policy": "synthetic_only"
+}
