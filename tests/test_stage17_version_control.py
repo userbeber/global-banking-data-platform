@@ -23,6 +23,18 @@ class BranchPolicyTests(unittest.TestCase):
     def test_feature_branch_is_allowed(self) -> None:
         self.assertTrue(validate_branch_name("feat/payment-reconciliation")[0])
 
+    def test_feature_branch_with_underscore_is_rejected(self) -> None:
+        self.assertFalse(validate_branch_name("feat/payment_reconciliation")[0])
+
+    def test_feature_branch_with_dot_is_rejected(self) -> None:
+        self.assertFalse(validate_branch_name("feat/payment.reconciliation")[0])
+
+    def test_semver_release_branch_is_allowed(self) -> None:
+        self.assertTrue(validate_branch_name("release/v1.0.0")[0])
+
+    def test_invalid_release_branch_is_rejected(self) -> None:
+        self.assertFalse(validate_branch_name("release/latest")[0])
+
     def test_unknown_branch_prefix_is_rejected(self) -> None:
         self.assertFalse(validate_branch_name("feature/payment-reconciliation")[0])
 

@@ -5,8 +5,9 @@ from __future__ import annotations
 import re
 
 _BRANCH_RE = re.compile(
-    r"^(?:main|(?:feat|fix|docs|refactor|test|chore|hotfix|release)/"
-    r"[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)$"
+    r"^(?:main|"
+    r"(?:feat|fix|docs|refactor|test|chore|hotfix)/[a-z0-9]+(?:-[a-z0-9]+)*|"
+    r"release/v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))$"
 )
 _COMMIT_RE = re.compile(
     r"^(?P<type>feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)"
