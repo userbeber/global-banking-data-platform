@@ -39,3 +39,15 @@ The pipeline uses synthetic payment events only. PostgreSQL schemas and data are
 - **Key implementation:** `tests/test_stage19_*.py`, `data/testing/golden/`, `scripts/testing/`, `docs/testing/`.
 - **Decision record:** `docs/adr/0020-automated-testing-strategy.md`.
 - **Scope boundary:** Formal release management remains Stage 20; deployment remains Stage 21. Production-scale performance, cloud/DR certification and business UAT approval are not inferred from local tests.
+
+<!-- STAGE_20_RELEASE_MANAGEMENT -->
+## Stage 20 — Release Management
+
+- `README_STAGE_20.md` — Stage 20 scope, implementation and safety instructions.
+- `docs/release-management/` — release policy, SemVer, lifecycle, manifest, approvals, GitHub Releases, migration/recovery, hotfix, runbooks and audit model.
+- `config/release/` — release policy and manifest template.
+- `src/global_banking_release/` — SemVer, manifest readiness and read-only release planning controls.
+- `scripts/release/manage-release.py` — release-management CLI; does not create tags, publish releases or deploy.
+- `tests/test_stage20_release_management.py` — automated release-control tests.
+
+Stage 20 separates release approval/publication from Stage 21 deployment. No production release is created by installing this package.

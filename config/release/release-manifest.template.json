@@ -1,0 +1,61 @@
+{
+  "manifest_version": 1,
+  "release": {
+    "version": "0.1.0-rc.1",
+    "channel": "prerelease",
+    "status": "candidate",
+    "created_at_utc": "REPLACE_WITH_UTC_TIMESTAMP"
+  },
+  "source": {
+    "repository": "userbeber/global-banking-data-platform",
+    "git_commit": "REPLACE_WITH_40_CHARACTER_COMMIT_SHA",
+    "branch": "main"
+  },
+  "components": {
+    "application": "REPLACE_WITH_VERSION_OR_NOT_VERSIONED",
+    "pipelines": {
+      "payments": "REPLACE_WITH_VERSION_OR_NOT_VERSIONED"
+    },
+    "data_contracts": {
+      "payments": "REPLACE_WITH_VERSION_OR_NOT_VERSIONED"
+    },
+    "schemas": {
+      "payments": "REPLACE_WITH_SCHEMA_VERSION"
+    },
+    "infrastructure": "REPLACE_WITH_VERSION_OR_NOT_VERSIONED",
+    "data_quality_rules": {
+      "payments": "REPLACE_WITH_VERSION_OR_NOT_VERSIONED"
+    },
+    "models": {},
+    "configuration": "external-secret-references-only"
+  },
+  "artifacts": [
+    {
+      "name": "REPLACE_WITH_ARTIFACT_FILENAME",
+      "uri": "REPLACE_WITH_APPROVED_ARTIFACT_LOCATION",
+      "sha256": "REPLACE_WITH_64_CHARACTER_SHA256"
+    }
+  ],
+  "evidence": {
+    "ci": {"status": "not_run", "reference": "REPLACE_WITH_CI_RUN_REFERENCE"},
+    "unit_integration_regression": {"status": "not_run", "reference": "REPLACE_WITH_TEST_EVIDENCE"},
+    "data_contracts": {"status": "not_run", "reference": "REPLACE_WITH_COMPATIBILITY_EVIDENCE"},
+    "data_quality_reconciliation": {"status": "not_run", "reference": "REPLACE_WITH_DQ_AND_RECONCILIATION_EVIDENCE"},
+    "security": {"status": "not_run", "reference": "REPLACE_WITH_SECURITY_AND_DEPENDENCY_EVIDENCE"},
+    "performance": {"status": "not_run", "reference": "REPLACE_WITH_BENCHMARK_OR_NOT_APPLICABLE_REASON"},
+    "uat": {"status": "not_run", "reference": "REPLACE_WITH_BUSINESS_ACCEPTANCE_OR_NOT_APPLICABLE_REASON"},
+    "infrastructure": {"status": "not_run", "reference": "REPLACE_WITH_PLAN_REVIEW_OR_NOT_APPLICABLE_REASON"}
+  },
+  "approvals": {
+    "release_manager": {"status": "pending", "identity": null, "approved_at_utc": null},
+    "platform_owner": {"status": "pending", "identity": null, "approved_at_utc": null},
+    "data_product_owner": {"status": "pending", "identity": null, "approved_at_utc": null},
+    "security_owner": {"status": "pending", "identity": null, "approved_at_utc": null}
+  },
+  "operations": {
+    "migration_plan": "REPLACE_WITH_REPOSITORY_PATH_OR_NOT_APPLICABLE_REASON",
+    "rollback_plan": "REPLACE_WITH_REPOSITORY_PATH",
+    "runbook": "REPLACE_WITH_REPOSITORY_PATH",
+    "monitoring_plan": "REPLACE_WITH_REPOSITORY_PATH"
+  }
+}
