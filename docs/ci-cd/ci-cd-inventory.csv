@@ -1,0 +1,8 @@
+control_id,workflow_job,trigger,validation,success_evidence,permissions_or_safety_boundary
+CI-001,Python tests,pull_request push main manual weekly,install pinned requirements and run unittest,complete test output and exit code,contents read only
+CI-002,Python tests,pull_request push main manual weekly,compile Python and run Stage 17 audit,compile success and governance audit PASS,checkout head branch for branch policy validation
+CI-003,Infrastructure validation,pull_request push main manual weekly,Compose config check,compose config returns zero,does not start containers
+CI-004,Infrastructure validation,pull_request push main manual weekly,Terraform fmt init validate,Terraform validation success,backend disabled and no AWS credentials
+CI-005,Dependency audit,pull_request push main manual weekly,pip-audit pinned requirements,zero known advisories or job fails,does not auto-upgrade dependencies
+CI-006,Delivery artifact,push main after all CI jobs,git archive source and embedded manifest,ZIP plus manifest plus SHA-256,clean main only and protected tracked-path scan
+CI-007,Dependabot,weekly,propose pip and GitHub Actions updates,reviewable dependency PRs,no automatic merge
