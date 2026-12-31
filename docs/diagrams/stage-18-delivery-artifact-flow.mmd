@@ -1,0 +1,10 @@
+flowchart TD
+    A[main commit] --> B[Require clean working tree]
+    B --> C[Inspect Git tracked paths]
+    C --> D{Any secrets, state or generated outputs?}
+    D -->|Yes| E[Fail delivery build]
+    D -->|No| F[git archive committed source]
+    F --> G[Embed BUILD-MANIFEST.txt]
+    G --> H[Calculate SHA-256]
+    H --> I[Upload source bundle and sidecars]
+    I --> J[14-day GitHub Actions retention]

@@ -1,0 +1,24 @@
+GLOBAL BANKING STAGE 18 — CI/CD PACKAGE
+Repository-relative files; extract at the repository root.
+
+.github/dependabot.yml
+.github/workflows/ci.yml
+README_STAGE_18.md
+docs/adr/0019-ci-cd-github-actions-and-artifact-delivery.md
+docs/ci-cd/01-ci-cd-architecture.md
+docs/ci-cd/02-pipeline-controls-and-permissions.md
+docs/ci-cd/03-delivery-artifacts-and-rollback.md
+docs/ci-cd/04-branch-protection-and-required-checks.md
+docs/ci-cd/05-operations-and-troubleshooting.md
+docs/ci-cd/06-senior-data-engineer-interview-narrative.md
+docs/ci-cd/ci-cd-inventory.csv
+docs/diagrams/stage-18-ci-cd-flow.mmd
+docs/diagrams/stage-18-delivery-artifact-flow.mmd
+docs/roadmap/stage-18-acceptance-criteria.md
+docs/roadmap/stage-18-package-index-entry.md
+scripts/ci/build-delivery-artifact.sh
+scripts/ci/run-local-checks.sh
+scripts/ci/update-package-index.sh
+src/global_banking_ci/__init__.py
+src/global_banking_ci/artifacts.py
+tests/test_stage18_ci_cd.py

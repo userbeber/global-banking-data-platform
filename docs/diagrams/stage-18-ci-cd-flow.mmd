@@ -1,0 +1,18 @@
+flowchart TD
+    A[Feature branch] --> B[Pull request to main]
+    B --> C[Python tests]
+    B --> D[Infrastructure validation]
+    B --> E[Dependency audit]
+    C --> F{All required checks pass?}
+    D --> F
+    E --> F
+    F -->|No| G[Fix on feature branch]
+    G --> B
+    F -->|Yes| H[PR review and merge]
+    H --> I[Push to main]
+    I --> J[Repeat CI quality gates]
+    J --> K{All gates pass?}
+    K -->|No| L[Investigate and correct]
+    K -->|Yes| M[Build source ZIP and manifest]
+    M --> N[Calculate SHA-256]
+    N --> O[Upload Actions artifact]
