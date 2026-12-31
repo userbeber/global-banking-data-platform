@@ -1,0 +1,15 @@
+flowchart TD
+    A[main: synchronized] --> B[Create short-lived branch]
+    B --> C[Implement focused change]
+    C --> D[Run tests and local policy checks]
+    D --> E{Checks pass?}
+    E -- No --> C
+    E -- Yes --> F[Commit with Conventional Commit]
+    F --> G[Push feature branch]
+    G --> H[Open pull request]
+    H --> I[Review diff, data, security, tests, rollback]
+    I --> J{Approved and conversations resolved?}
+    J -- No --> C
+    J -- Yes --> K[Squash merge to main]
+    K --> L[Delete feature branch]
+    L --> M[Synchronize local main]

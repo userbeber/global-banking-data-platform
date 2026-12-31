@@ -1,0 +1,7 @@
+# Initial ownership map for this single-maintainer portfolio repository.
+# Replace or extend these entries when independent domain owners join.
+* @userbeber
+/docs/ @userbeber
+/infra/ @userbeber
+/src/ @userbeber
+/tests/ @userbeber
