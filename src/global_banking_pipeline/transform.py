@@ -99,6 +99,7 @@ def build_parquet_outputs(
                        OR currency_code IS NULL
                        OR NOT regexp_full_match(currency_code, '[A-Z]{3}')
                        OR amount_minor_units_normalized IS NULL
+                       OR amount_minor_units_normalized < 0
                 )
             FROM silver_payment_events
             """
@@ -108,6 +109,26 @@ def build_parquet_outputs(
         if invalid_rows:
             raise ValueError(
                 f"Silver quality gate failed: {invalid_rows} row(s) have invalid required values."
+            )
+
+        # Reject duplicate event identifiers before any monetary aggregation.
+        duplicate_event_id_groups = connection.execute(
+            """
+            SELECT COUNT(*)
+            FROM (
+                SELECT event_id
+                FROM silver_payment_events
+                GROUP BY event_id
+                HAVING COUNT(*) > 1
+            )
+            """
+        ).fetchone()[0]
+
+        # Stop when the same immutable event was supplied more than once.
+        if duplicate_event_id_groups:
+            raise ValueError(
+                "Silver quality gate failed: "
+                f"{duplicate_event_id_groups} duplicate event_id group(s) were found."
             )
 
         # Create Gold with one row per currency code and no cross-currency sum.

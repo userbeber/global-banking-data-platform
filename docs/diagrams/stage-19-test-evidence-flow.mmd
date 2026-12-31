@@ -1,0 +1,12 @@
+flowchart TD
+  REQ[Business and platform requirement]
+  AC[Testable acceptance criterion]
+  DATA[Versioned synthetic test data]
+  RUN[Automated or controlled test run]
+  RESULT[Expected versus actual result]
+  DEFECT[Defect and remediation]
+  EVIDENCE[Timestamped test evidence]
+  REVIEW[Technical and business review]
+  REQ --> AC --> DATA --> RUN --> RESULT
+  RESULT -->|Fail| DEFECT --> AC
+  RESULT -->|Pass| EVIDENCE --> REVIEW

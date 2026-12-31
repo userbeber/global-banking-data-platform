@@ -1,0 +1,13 @@
+test_id,category,description,automated,execution_lane,criticality
+TST-UNIT-001,unit,Validate one transformation and helper behavior,yes,fast-pr,high
+TST-CONTRACT-001,contract,Validate positive and negative payment event schema fixtures,yes,fast-pr,critical
+TST-DQ-001,data-quality,Reject negative or non-numeric payment amounts,yes,fast-pr,critical
+TST-DQ-002,data-quality,Reject duplicate event identifiers before Gold output,yes,fast-pr,critical
+TST-REC-001,reconciliation,Compare per-currency counts and totals with golden output,yes,fast-pr,critical
+TST-SEC-001,security,Ensure S3 credentials are excluded from Settings repr,yes,fast-pr,high
+TST-SEC-002,security,Verify populated local env file is ignored,yes,fast-pr,high
+TST-RES-001,resilience,Verify deterministic source-coordinate object keys,yes,fast-pr,medium
+TST-INT-001,integration,Run bounded Kafka-to-object-store path,no,optional-local,high
+TST-E2E-001,end-to-end,Run synthetic payment event to Gold and manifest,no,optional-local,high
+TST-PERF-001,performance,Measure bounded DuckDB throughput on synthetic records,no,optional-benchmark,medium
+TST-UAT-001,user-acceptance,Payments owner approves expected business result,no,business-uat,critical

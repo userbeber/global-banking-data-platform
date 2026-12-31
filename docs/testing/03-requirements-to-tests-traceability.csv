@@ -1,0 +1,12 @@
+requirement_id,requirement,acceptance_condition,test_file,evidence_lane,owner_role
+GBG-TST-001,Payment event contract,Valid synthetic v1 events pass the approved schema,tests/test_stage19_golden_integration.py,fast-pr,Data Product Engineer
+GBG-TST-002,Payment amount integrity,Negative or non-numeric normalized minor units fail before Gold,tests/test_stage19_data_quality.py,fast-pr,Payments Data Owner
+GBG-TST-003,Payment event uniqueness,Duplicate event_id groups fail before Gold publication,tests/test_stage19_data_quality.py,fast-pr,Payments Data Owner
+GBG-TST-004,Gold currency reconciliation,Per-currency counts and minor-unit totals equal golden expectations,tests/test_stage19_golden_integration.py,fast-pr,Finance Data Steward
+GBG-TST-005,Secret handling,Settings representation does not expose S3 credentials,tests/test_stage19_security.py,fast-pr,Security Owner
+GBG-TST-006,Local secret file exclusion,Populated infra/local/.env is ignored by Git,tests/test_stage19_security.py,fast-pr,Platform Engineer
+GBG-TST-007,Replay identity,Same Kafka topic/partition/offset returns same deterministic storage key,tests/test_stage19_resilience.py,fast-pr,Streaming Engineer
+GBG-TST-008,Invalid event disposition,Invalid event fails closed or follows the documented quarantine path,tests/test_stage19_data_quality.py,fast-pr,Payments Data Owner
+GBG-TST-009,Local component integration,Existing broker and object store complete bounded synthetic payment flow,scripts/testing/run-local-service-integration.sh,optional-local,Platform Engineer
+GBG-TST-010,Performance evidence,Report bounded rows/sec and runtime with workload metadata,scripts/testing/benchmark-payment-transform.py,optional-benchmark,Platform Engineer
+GBG-TST-011,Business acceptance,Named business owner approves defined UAT scenarios,docs/testing/uat-test-cases.csv,business-uat,Payments Product Owner

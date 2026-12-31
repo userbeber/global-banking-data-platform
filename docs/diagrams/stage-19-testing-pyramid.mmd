@@ -1,0 +1,11 @@
+flowchart TB
+  UAT[Business UAT and acceptance]
+  E2E[End-to-end business flow]
+  INT[Component integration]
+  CONTRACT[Schema and data contracts]
+  DQ[Data quality and financial reconciliation]
+  UNIT[Unit and transformation tests]
+  CROSS[Cross-cutting: security, performance, resilience and regression]
+  UNIT --> DQ --> CONTRACT --> INT --> E2E --> UAT
+  CROSS -. applies to every layer .-> UNIT
+  CROSS -. applies to every layer .-> E2E
