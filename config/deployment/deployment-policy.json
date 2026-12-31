@@ -1,0 +1,50 @@
+{
+  "policy_version": "1.0.0",
+  "default_environment": "local",
+  "enabled_deployment_targets": ["local"],
+  "environments": {
+    "local": {
+      "deployment_mode": "docker-compose-and-host-python",
+      "aws_resources_enabled": false,
+      "requires_formal_release": false,
+      "requires_release_approval": false,
+      "requires_operations_approval": false,
+      "required_compose_services": ["seaweedfs", "redpanda"],
+      "protected_containers": ["bank-postgres"],
+      "required_named_volumes": ["gbg-seaweedfs-data", "gbg-redpanda-data"],
+      "protected_named_volumes": ["bank-postgres-data"],
+      "destructive_operations_allowed": false,
+      "database_migrations_allowed": false,
+      "synthetic_data_only": true
+    },
+    "development": {
+      "deployment_mode": "approved-isolated-cloud-or-sandbox",
+      "aws_resources_enabled": false,
+      "requires_formal_release": true,
+      "requires_release_approval": true,
+      "requires_operations_approval": true
+    },
+    "staging": {
+      "deployment_mode": "approved-production-like-environment",
+      "aws_resources_enabled": false,
+      "requires_formal_release": true,
+      "requires_release_approval": true,
+      "requires_operations_approval": true
+    },
+    "production": {
+      "deployment_mode": "controlled-production-cicd",
+      "aws_resources_enabled": false,
+      "requires_formal_release": true,
+      "requires_release_approval": true,
+      "requires_operations_approval": true
+    }
+  },
+  "local_deployment_guards": {
+    "compose_no_recreate": true,
+    "preserve_named_volumes": true,
+    "never_target_postgresql": true,
+    "never_print_local_environment_file": true,
+    "never_run_terraform_apply": true,
+    "never_delete_generated_or_persisted_data": true
+  }
+}

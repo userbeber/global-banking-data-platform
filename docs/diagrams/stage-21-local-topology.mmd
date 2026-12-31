@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph WSL[Ubuntu WSL2 host]
+      PY[Python .venv / Stage 16 pipeline]
+      subgraph CMP[Docker Compose project]
+        RP[Redpanda container]
+        RPV[(gbg-redpanda-data)]
+        SW[SeaweedFS container]
+        SWV[(gbg-seaweedfs-data)]
+      end
+      PY -->|Kafka localhost:19092| RP
+      PY -->|S3 127.0.0.1:8333| SW
+      RP --- RPV
+      SW --- SWV
+    end
+    PG[(Existing PostgreSQL / bank-postgres-data)]
+    PG -. Outside Stage 21 boundary .- WSL

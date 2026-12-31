@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "deployment_id": "REPLACE_WITH_UNIQUE_DEPLOYMENT_ID",
+  "environment": "local",
+  "deployment_mode": "docker-compose-and-host-python",
+  "release_version": "0.1.0-dev",
+  "git_commit": "REPLACE_WITH_FULL_40_CHARACTER_COMMIT_SHA",
+  "artifact_sha256": null,
+  "deployed_at_utc": "REPLACE_WITH_ISO8601_UTC_TIMESTAMP",
+  "outcome": "pending",
+  "components": {
+    "seaweedfs": {
+      "container": "gbg-seaweedfs",
+      "image": "chrislusf/seaweedfs:4.59",
+      "volume": "gbg-seaweedfs-data",
+      "status": "pending"
+    },
+    "redpanda": {
+      "container": "gbg-redpanda",
+      "image": "docker.redpanda.com/redpandadata/redpanda:v26.3.2",
+      "volume": "gbg-redpanda-data",
+      "status": "pending"
+    },
+    "payment_pipeline": {
+      "runtime": "python-virtual-environment-on-wsl-host",
+      "entrypoint": "scripts/pipeline/run-stage16-demo.sh",
+      "status": "pending"
+    }
+  },
+  "validation": {
+    "unit_tests": "pending",
+    "compose_config": "pending",
+    "infrastructure_health": "pending",
+    "pipeline_smoke": "pending"
+  },
+  "approvals": {
+    "release_manager": "not-required-local",
+    "operations_owner": "not-required-local"
+  },
+  "persistence_safety": {
+    "postgres_touched": false,
+    "named_volumes_deleted": false
+  },
+  "rollback": {
+    "strategy": "stop-local-services-preserve-containers-and-volumes",
+    "tested": false,
+    "operator_runbook": "docs/deployment/07-rollback-and-recovery.md"
+  },
+  "notes": "Synthetic-data local development deployment only. No AWS resources are enabled."
+}

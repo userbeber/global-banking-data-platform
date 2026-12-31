@@ -1,0 +1,13 @@
+flowchart TD
+    A[Feature branch package] --> B[Review source and manifest]
+    B --> C[Run unit tests and local CI]
+    C --> D{Preflight passes?}
+    D -- No --> E[Stop and investigate]
+    D -- Yes --> F[Start only SeaweedFS and Redpanda]
+    F --> G[Verify containers and named volumes]
+    G --> H{Infrastructure healthy?}
+    H -- No --> E
+    H -- Yes --> I[Run explicit synthetic pipeline smoke test]
+    I --> J[Validate deployment evidence]
+    J --> K[Commit and open pull request]
+    K --> L[Review and merge]

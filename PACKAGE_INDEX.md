@@ -51,3 +51,8 @@ The pipeline uses synthetic payment events only. PostgreSQL schemas and data are
 - `tests/test_stage20_release_management.py` — automated release-control tests.
 
 Stage 20 separates release approval/publication from Stage 21 deployment. No production release is created by installing this package.
+
+## Stage 21 — Deploy the Data Platform
+- Package: `GLOBAL_BANKING_STAGE_21_DEPLOYMENT.zip`
+- Scope: guarded local deployment, service verification, synthetic pipeline smoke test, deployment evidence and promotion controls.
+- AWS resources remain disabled; PostgreSQL and existing persistent volumes are protected.

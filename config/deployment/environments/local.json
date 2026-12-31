@@ -1,0 +1,31 @@
+{
+  "environment": "local",
+  "environment_class": "development",
+  "deployment_mode": "docker-compose-and-host-python",
+  "aws_resources_enabled": false,
+  "compose_file": "infra/local/compose.yaml",
+  "compose_project": "global-banking-local-infrastructure",
+  "compose_services": ["seaweedfs", "redpanda"],
+  "containers": {
+    "seaweedfs": "gbg-seaweedfs",
+    "redpanda": "gbg-redpanda"
+  },
+  "named_volumes": {
+    "seaweedfs": "gbg-seaweedfs-data",
+    "redpanda": "gbg-redpanda-data"
+  },
+  "endpoints": {
+    "s3": "http://127.0.0.1:8333",
+    "kafka": "localhost:19092",
+    "schema_registry": "http://127.0.0.1:18081"
+  },
+  "application_runtime": {
+    "type": "python-virtual-environment-on-wsl-host",
+    "virtual_environment": ".venv",
+    "pipeline_demo": "scripts/pipeline/run-stage16-demo.sh"
+  },
+  "protected_resources": {
+    "postgres_container": "bank-postgres",
+    "postgres_volume": "bank-postgres-data"
+  }
+}
