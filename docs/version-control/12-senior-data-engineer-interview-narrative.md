@@ -1,0 +1,5 @@
+# 12 — Senior Data Engineer Interview Narrative
+
+**Question: How do you manage source control for an enterprise data platform?**
+
+I use Git as the system of record for platform source code, transformation logic, contracts, schemas, tests, infrastructure definitions, and operational documentation. I protect the integration branch and use short-lived feature branches with pull requests, focused commits, and documented review evidence. My commit convention makes change intent searchable, while branch rules prevent direct changes and force-pushes to the integration branch. I keep secrets, real banking data, generated lakehouse files, and Terraform state outside Git. Schema and migration changes are reviewed for backward compatibility, data quality, replay, and rollback implications. Releases are marked with annotated Semantic Versioning tags. Local hooks provide fast feedback, but server-side controls, independent reviews, and CI checks provide the actual governance enforcement. Finally, I distinguish source-code rollback from data recovery: reverting code does not undo data already written by a pipeline.

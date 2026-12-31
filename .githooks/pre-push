@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+BLOCK_MAIN="$(git config --bool --get gbg.blockDirectMainPush 2>/dev/null || printf 'false')"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    [[ -z "${local_ref:-}" ]] && continue
+    # Ignore deletion updates and tag pushes; remote branch updates are checked below.
+    [[ "$local_sha" =~ ^0+$ ]] && continue
+    [[ "$remote_ref" == refs/tags/* ]] && continue
+
+    if [[ "$remote_ref" == refs/heads/main && "$BLOCK_MAIN" == "true" ]]; then
+        echo "BLOCKED: direct pushes to main are disabled by the Stage 17 local policy." >&2
+        echo "Push a short-lived feature branch and open a pull request instead." >&2
+        exit 1
+    fi
+
+    branch_name="${local_ref#refs/heads/}"
+    if [[ "$local_ref" == refs/heads/* ]]; then
+        python3 "$REPO_ROOT/scripts/governance/check_git_policy.py" branch "$branch_name"
+    fi
+done
+
+echo "PASS: pre-push branch policy checks passed."

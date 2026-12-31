@@ -1,0 +1,13 @@
+flowchart LR
+    A[Developer] --> B[Short-lived Git branch]
+    B --> C[Local hooks]
+    C --> D[Focused commit]
+    D --> E[GitHub pull request]
+    E --> F[Review and policy checks]
+    F --> G[Protected main]
+    G --> H[Annotated release tag]
+    subgraph Outside Git
+      X[Secrets and credentials]
+      Y[Real banking datasets]
+      Z[Terraform state and runtime outputs]
+    end
