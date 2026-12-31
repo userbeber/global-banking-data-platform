@@ -44,9 +44,9 @@ All ZIP paths are repository-relative. Extract the package at the repository roo
 
 GitHub Actions runs three independent quality gates:
 
-1. **CI / Python tests** — installs pinned requirements, runs the complete `unittest` suite, compiles Python modules/scripts, runs the Stage 17 governance audit and checks whitespace.
-2. **CI / Infrastructure validation** — checks Compose configuration, Terraform formatting, provider initialization and Terraform validation.
-3. **CI / Dependency audit** — runs `pip-audit` against the pinned requirements and fails when known dependency vulnerabilities are reported.
+1. **Python tests** — installs pinned requirements, runs the complete `unittest` suite, compiles Python modules/scripts, runs the Stage 17 governance audit and checks whitespace.
+2. **Infrastructure validation** — checks Compose configuration, Terraform formatting, provider initialization and Terraform validation.
+3. **Dependency audit** — runs `pip-audit` against the pinned requirements and fails when known dependency vulnerabilities are reported.
 
 The workflow uses read-only repository permissions and immutable action commit references. It requires no GitHub repository secrets or AWS credentials.
 
@@ -153,11 +153,11 @@ The three CI job checks must first run successfully on a pull request so GitHub 
 
 Open **Settings → Rules → Rulesets → main-branch-governance** and add these exact required status checks:
 
-- `CI / Python tests`
-- `CI / Infrastructure validation`
-- `CI / Dependency audit`
+- `Python tests`
+- `Infrastructure validation`
+- `Dependency audit`
 
-Keep the existing PR requirement, linear-history requirement, force-push protection, deletion protection and conversation resolution. Keep the solo-maintainer approval policy unless the ownership model changes. Do not require `CI / Delivery artifact`: that job is skipped on PRs and runs only after a successful push to `main`.
+Keep the existing PR requirement, linear-history requirement, force-push protection, deletion protection and conversation resolution. Keep the solo-maintainer approval policy unless the ownership model changes. Do not require `Delivery artifact`: that job is skipped on PRs and runs only after a successful push to `main`.
 
 ## 11. GitHub Actions and Dependabot settings
 

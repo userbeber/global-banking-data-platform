@@ -4,11 +4,11 @@
 
 After the first successful PR workflow run, update the existing `main-branch-governance` ruleset. Add these job contexts as required status checks:
 
-1. `CI / Python tests`
-2. `CI / Infrastructure validation`
-3. `CI / Dependency audit`
+1. `Python tests`
+2. `Infrastructure validation`
+3. `Dependency audit`
 
-Do not require `CI / Delivery artifact`: it is skipped for PRs and runs only after a successful push to `main`.
+Do not require `Delivery artifact`: it is skipped for PRs and runs only after a successful push to `main`.
 
 ## Preserve Stage 17 controls
 
