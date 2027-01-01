@@ -1,0 +1,21 @@
+{
+  "environment": "local",
+  "project_root_relative": ".",
+  "project_python_relative": ".venv/bin/python",
+  "airflow_home_relative": "artifacts/stage22/airflow-home",
+  "airflow_venv_relative": "artifacts/stage22/airflow-venv",
+  "dags_folder_relative": "orchestration/airflow/dags",
+  "api_host": "127.0.0.1",
+  "api_port": 8080,
+  "executor": "LocalExecutor",
+  "parallelism": 1,
+  "max_active_runs_per_dag": 1,
+  "max_active_tasks_per_dag": 1,
+  "dag_parsing_processes": 1,
+  "load_examples": false,
+  "required_services": [
+    {"container": "gbg-redpanda", "volume": "gbg-redpanda-data", "mount": "/var/lib/redpanda/data"},
+    {"container": "gbg-seaweedfs", "volume": "gbg-seaweedfs-data", "mount": "/data"}
+  ],
+  "protected_resources": ["bank-postgres", "bank-postgres-data", "infra/local/.env"]
+}

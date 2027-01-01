@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph WSL[Ubuntu WSL2 host]
+      AF[Airflow 3.4.1 standalone<br/>SQLite / LocalExecutor=1<br/>127.0.0.1:8080]
+      PY[Existing project .venv<br/>Stage 16 scripts]
+      AF --> PY
+    end
+    subgraph DOCKER[Existing Docker Compose project]
+      RP[Redpanda<br/>gbg-redpanda-data]
+      SW[SeaweedFS<br/>gbg-seaweedfs-data]
+    end
+    PY --> RP
+    PY --> SW
+    PG[(bank-postgres<br/>not used)]
+    PG -. protected / untouched .- AF

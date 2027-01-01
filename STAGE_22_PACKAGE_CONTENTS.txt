@@ -1,0 +1,46 @@
+GLOBAL BANKING GROUP — STAGE 22 PACKAGE CONTENTS
+Package: GLOBAL_BANKING_STAGE_22_ORCHESTRATION.zip
+Scope: Apache Airflow 3.4.1 local orchestration on Ubuntu WSL2
+
+Repository files:
+- README_STAGE_22.md
+- config/orchestration/orchestration-policy.json
+- config/orchestration/environments/local.json
+- docs/adr/0023-apache-airflow-orchestration.md
+- docs/orchestration/01-orchestration-architecture.md
+- docs/orchestration/02-airflow-runtime-and-resource-profile.md
+- docs/orchestration/03-dag-design-and-task-boundaries.md
+- docs/orchestration/04-scheduling-and-data-readiness.md
+- docs/orchestration/05-retries-timeouts-and-failure-policy.md
+- docs/orchestration/06-parameters-and-concurrency.md
+- docs/orchestration/07-backfill-and-reprocessing-boundary.md
+- docs/orchestration/08-observability-and-run-evidence.md
+- docs/orchestration/09-security-secrets-and-access.md
+- docs/orchestration/10-local-installation-and-operations.md
+- docs/orchestration/11-troubleshooting-and-recovery.md
+- docs/orchestration/12-reference-links-and-version-record.md
+- docs/diagrams/stage-22-orchestration-flow.mmd
+- docs/diagrams/stage-22-airflow-local-topology.mmd
+- docs/roadmap/stage-22-acceptance-criteria.md
+- orchestration/airflow/dags/global_banking_payment_pipeline.py
+- orchestration/airflow/dags/global_banking_payment_smoke.py
+- scripts/orchestration/airflow-env.sh
+- scripts/orchestration/install-airflow.sh
+- scripts/orchestration/start-local.sh
+- scripts/orchestration/status-local.sh
+- scripts/orchestration/validate-local.sh
+- scripts/orchestration/trigger-smoke.sh
+- scripts/orchestration/preflight.py
+- scripts/orchestration/check-topic-backlog.py
+- scripts/orchestration/backfill-plan.py
+- scripts/orchestration/update-package-index.sh
+- src/global_banking_orchestration/__init__.py
+- src/global_banking_orchestration/policy.py
+- tests/test_stage22_orchestration.py
+
+Safety:
+- Existing .venv is not modified.
+- Airflow virtualenv, database, logs and generated password live under ignored artifacts/stage22/.
+- Existing PostgreSQL, Redpanda, SeaweedFS and named volumes are not recreated or deleted.
+- No AWS resources are provisioned.
+- No real banking data is used.

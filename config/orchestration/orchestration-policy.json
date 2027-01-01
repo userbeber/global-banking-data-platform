@@ -1,0 +1,58 @@
+{
+  "stage": 22,
+  "orchestrator": "Apache Airflow",
+  "airflow_version": "3.4.1",
+  "python_version": "3.14",
+  "deployment_profile": "local-wsl2-development",
+  "runtime": {
+    "mode": "standalone",
+    "metadata_database": "sqlite",
+    "executor": "LocalExecutor",
+    "parallelism": 1,
+    "max_active_runs_per_dag": 1,
+    "max_active_tasks_per_dag": 1,
+    "dag_parsing_processes": 1,
+    "api_host": "127.0.0.1",
+    "api_port": 8080,
+    "minimum_available_memory_mb": 4096
+  },
+  "dags": {
+    "global_banking_payment_pipeline": {
+      "schedule": "@hourly",
+      "paused_on_creation": true,
+      "catchup": false,
+      "max_active_runs": 1,
+      "max_active_tasks": 1,
+      "max_messages_default": 10,
+      "max_messages_maximum": 500,
+      "idle_timeout_seconds_default": 20,
+      "idle_timeout_seconds_maximum": 120,
+      "automatic_fixture_publication": false,
+      "pipeline_task_retries": 0
+    },
+    "global_banking_payment_smoke": {
+      "schedule": null,
+      "paused_on_creation": true,
+      "catchup": false,
+      "max_active_runs": 1,
+      "max_active_tasks": 1,
+      "max_messages_default": 1,
+      "synthetic_fixture_publication": true,
+      "publish_task_retries": 0,
+      "pipeline_task_retries": 0
+    }
+  },
+  "protected_resources": {
+    "postgres_container": "bank-postgres",
+    "postgres_volume": "bank-postgres-data",
+    "redpanda_volume": "gbg-redpanda-data",
+    "seaweedfs_volume": "gbg-seaweedfs-data",
+    "private_env_file": "infra/local/.env"
+  },
+  "backfill": {
+    "planning_only": true,
+    "maximum_window_days": 31,
+    "execution_enabled": false,
+    "reason": "Stage 16 has no business-date partition selector and no deterministic partition replacement contract."
+  }
+}

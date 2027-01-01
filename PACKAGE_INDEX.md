@@ -56,3 +56,8 @@ Stage 20 separates release approval/publication from Stage 21 deployment. No pro
 - Package: `GLOBAL_BANKING_STAGE_21_DEPLOYMENT.zip`
 - Scope: guarded local deployment, service verification, synthetic pipeline smoke test, deployment evidence and promotion controls.
 - AWS resources remain disabled; PostgreSQL and existing persistent volumes are protected.
+
+## Stage 22 — Implement Workflow Orchestration
+- Package: `GLOBAL_BANKING_STAGE_22_ORCHESTRATION.zip`
+- Scope: Apache Airflow 3.4.1 local orchestration, TaskFlow DAGs, data-readiness sensor, bounded retries/parameters, deployment scripts and backfill planning boundary.
+- Uses a separate ignored Airflow venv and local SQLite metadata; AWS remains disabled.
