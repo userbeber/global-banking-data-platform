@@ -1,0 +1,9 @@
+flowchart TD
+    A[Hourly DAG - paused on creation] --> B[Preflight]
+    B --> C[Ensure payment topic]
+    C --> D{Uncommitted Kafka records?}
+    D -->|No| E[Reschedule sensor / wait]
+    E --> D
+    D -->|Yes| F[Run bounded Stage 16 pipeline]
+    F --> G[Verify Bronze / Silver / Gold / manifest]
+    G --> H[DagRun success]
