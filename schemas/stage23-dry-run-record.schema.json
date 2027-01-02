@@ -1,0 +1,704 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.global-banking.example/data-readiness/stage23-dry-run-record/v1",
+  "title": "Global Banking Stage 23.4 Dry-run Record",
+  "description": "Offline evidence composition and pending approval request. Never an execution authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "record_version",
+    "generated_at_utc",
+    "decision",
+    "execution_authorized",
+    "execution_enabled",
+    "source_watermark_established_by_kafka_offsets",
+    "plan_fingerprint_sha256",
+    "policy",
+    "source",
+    "interval",
+    "source_watermark_evidence",
+    "readiness_evaluation",
+    "kafka_candidate_plan",
+    "event_date_partition_plan",
+    "reason_codes",
+    "warnings",
+    "approval",
+    "input_sha256",
+    "side_effects"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "GLOBAL_BANKING_STAGE23_DRY_RUN"
+    },
+    "record_version": {
+      "const": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision": {
+      "enum": [
+        "BLOCKED",
+        "POLICY_INCOMPLETE",
+        "READY_FOR_APPROVAL"
+      ]
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "execution_enabled": {
+      "const": false
+    },
+    "source_watermark_established_by_kafka_offsets": {
+      "const": false
+    },
+    "plan_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "status",
+        "environment"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "environment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "transport",
+        "topic",
+        "consumer_group",
+        "event_time_field",
+        "event_time_timezone"
+      ],
+      "properties": {
+        "system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transport": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "consumer_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_time_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_time_timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_utc",
+        "end_utc",
+        "semantics"
+      ],
+      "properties": {
+        "start_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "end_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "semantics": {
+          "const": "[start_utc, end_utc)"
+        }
+      }
+    },
+    "source_watermark_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp_utc",
+        "evidence_type",
+        "provided_by",
+        "independently_verified_by_dry_run",
+        "established_by_kafka_offset_lookup"
+      ],
+      "properties": {
+        "timestamp_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "evidence_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provided_by": {
+          "const": "readiness_evidence_input"
+        },
+        "independently_verified_by_dry_run": {
+          "const": false
+        },
+        "established_by_kafka_offset_lookup": {
+          "const": false
+        }
+      }
+    },
+    "readiness_evaluation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/readinessEvaluation"
+        },
+        {
+          "$ref": "#/$defs/invalidReadinessEvidence"
+        },
+        {
+          "$ref": "#/$defs/sourceMismatchReadiness"
+        }
+      ]
+    },
+    "kafka_candidate_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "topic_timestamp_type",
+        "source_watermark_established",
+        "selection_semantics",
+        "partitions"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "CANDIDATES_ONLY",
+            "BLOCKED",
+            null
+          ]
+        },
+        "topic_timestamp_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_watermark_established": {
+          "const": false
+        },
+        "selection_semantics": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/kafkaCandidatePartition"
+          }
+        }
+      }
+    },
+    "event_date_partition_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "partitioning",
+        "partition_count",
+        "partitions",
+        "selection_semantics"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "PARTITIONS_SELECTED",
+            "BLOCKED",
+            null
+          ]
+        },
+        "partitioning": {
+          "$ref": "#/$defs/eventDatePartitioning"
+        },
+        "partition_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "partitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/eventDatePartition"
+          }
+        },
+        "selection_semantics": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reasonCode"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "required_for_execution",
+        "approval_reference",
+        "approver_id",
+        "approved_at_utc",
+        "requested_for_plan_sha256"
+      ],
+      "properties": {
+        "status": {
+          "const": "PENDING"
+        },
+        "required_for_execution": {
+          "const": true
+        },
+        "approval_reference": {
+          "type": "null"
+        },
+        "approver_id": {
+          "type": "null"
+        },
+        "approved_at_utc": {
+          "type": "null"
+        },
+        "requested_for_plan_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "input_sha256": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "environment",
+        "kafka_config",
+        "readiness_evidence",
+        "kafka_candidate_plan",
+        "partition_plan"
+      ],
+      "properties": {
+        "policy": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "environment": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "kafka_config": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "readiness_evidence": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "kafka_candidate_plan": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "partition_plan": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "side_effects": {
+      "$ref": "#/$defs/sideEffects"
+    }
+  },
+  "$defs": {
+    "reasonCode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sideEffects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kafka_records_consumed",
+        "kafka_offsets_modified",
+        "objects_published",
+        "pipeline_executed"
+      ],
+      "properties": {
+        "kafka_records_consumed": {
+          "const": 0
+        },
+        "kafka_offsets_modified": {
+          "const": false
+        },
+        "objects_published": {
+          "const": 0
+        },
+        "pipeline_executed": {
+          "const": false
+        }
+      }
+    },
+    "readinessEvaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "execution_authorized",
+        "execution_enabled_by_policy",
+        "interval",
+        "expected_partition_ids",
+        "observed_partition_ids",
+        "reason_codes",
+        "warnings",
+        "side_effects"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "NOT_READY",
+            "POLICY_INCOMPLETE",
+            "READY_FOR_REVIEW"
+          ]
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "execution_enabled_by_policy": {
+          "type": "boolean"
+        },
+        "interval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start_utc",
+            "end_utc",
+            "semantics"
+          ],
+          "properties": {
+            "start_utc": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end_utc": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "semantics": {
+              "const": "[start_utc, end_utc)"
+            }
+          }
+        },
+        "expected_partition_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "observed_partition_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniqueItems": true
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reasonCode"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "side_effects": {
+          "$ref": "#/$defs/sideEffects"
+        }
+      }
+    },
+    "invalidReadinessEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "reason_codes",
+        "warnings"
+      ],
+      "properties": {
+        "decision": {
+          "const": "INVALID_EVIDENCE"
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/reasonCode"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "sourceMismatchReadiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "reason_codes",
+        "warnings"
+      ],
+      "properties": {
+        "decision": {
+          "const": "NOT_EVALUATED_SOURCE_MISMATCH"
+        },
+        "reason_codes": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "warnings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "const": "READINESS_EVIDENCE_NOT_EVALUATED_DUE_TO_SOURCE_MISMATCH"
+          }
+        }
+      }
+    },
+    "kafkaCandidatePartition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "partition",
+        "low_watermark",
+        "high_watermark",
+        "committed_next_offset",
+        "start_lookup_found",
+        "end_lookup_found",
+        "candidate_start_offset",
+        "candidate_end_offset_exclusive",
+        "candidate_offset_span",
+        "candidate_range_semantics"
+      ],
+      "properties": {
+        "partition": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low_watermark": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high_watermark": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "committed_next_offset": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "start_lookup_found": {
+          "type": "boolean"
+        },
+        "end_lookup_found": {
+          "type": "boolean"
+        },
+        "candidate_start_offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_end_offset_exclusive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_offset_span": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_range_semantics": {
+          "const": "[candidate_start_offset, candidate_end_offset_exclusive)"
+        }
+      }
+    },
+    "eventDatePartitioning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "key_template",
+        "event_time_field",
+        "timezone",
+        "business_date_approved"
+      ],
+      "properties": {
+        "strategy": {
+          "const": "UTC_CALENDAR_DAY"
+        },
+        "key_template": {
+          "const": "event_date={partition_date}"
+        },
+        "event_time_field": {
+          "const": "occurred_at"
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "business_date_approved": {
+          "const": false
+        }
+      }
+    },
+    "eventDatePartition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "partition_key",
+        "partition_date",
+        "start_utc",
+        "end_utc",
+        "start_epoch_ms",
+        "end_epoch_ms",
+        "duration_ms",
+        "semantics"
+      ],
+      "properties": {
+        "partition_key": {
+          "type": "string",
+          "pattern": "^event_date=\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "partition_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "start_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "start_epoch_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_epoch_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "semantics": {
+          "const": "[start_utc, end_utc)"
+        }
+      }
+    }
+  }
+}

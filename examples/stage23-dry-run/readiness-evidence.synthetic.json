@@ -1,0 +1,26 @@
+{
+  "consumer_group": "global-banking-stage23-payment-interval-pipeline",
+  "evaluated_at_utc": "2027-01-01T01:10:00Z",
+  "evidence_note": "Illustrative synthetic evidence generated offline for Stage 23.4. Not collected from a live Kafka cluster. The watermark is supplied example data, not independently verified source evidence.",
+  "expected_partition_ids": [
+    0
+  ],
+  "interval": {
+    "end_utc": "2027-01-01T01:00:00Z",
+    "start_utc": "2027-01-01T00:00:00Z"
+  },
+  "latest_event_time_utc": "2027-01-01T01:05:00Z",
+  "partitions": [
+    {
+      "committed_next_offset": null,
+      "high_watermark": 25,
+      "interval_end_offset": 18,
+      "interval_start_offset": 0,
+      "low_watermark": 0,
+      "partition": 0
+    }
+  ],
+  "source_system": "payment-simulator",
+  "source_watermark_utc": "2027-01-01T01:10:00Z",
+  "topic": "global-banking.payment.events.stage23.v1"
+}

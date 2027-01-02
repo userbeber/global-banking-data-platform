@@ -75,3 +75,13 @@ Stage 20 separates release approval/publication from Stage 21 deployment. No pro
 ### Stage 23.3 — UTC event-date partition selection
 - Scope: pure UTC event-time interval splitting, deterministic `event_date=YYYY-MM-DD` technical partition selection, a JSON Schema, offline CLI, tests, and design documentation.
 - Boundary: planning only. Execution and publication remain disabled; UTC event dates are not approved banking business dates.
+
+### Stage 23.4 — Dry-run plan and approval record
+- `config/data-readiness/readiness-policy-stage23-synthetic.json` — isolated Stage 23 synthetic draft policy; Stage 16 policy remains unchanged.
+- `src/global_banking_readiness/dry_run.py` and `scripts/readiness/build-stage23-dry-run.py` — offline evidence composition, source/interval binding, input fingerprints and dry-run decisions.
+- `schemas/stage23-dry-run-record.schema.json` — strict Draft 2020-12 output contract for nested readiness, Kafka candidate and UTC partition structures, with non-authorization, pending-approval and zero-side-effect constraints.
+- `tests/test_stage23_dry_run.py` — source isolation, mandatory offset alignment, strict JSON type comparison, nested-schema validation, tamper detection, approval-gate and safety regression tests.
+- `examples/stage23-dry-run/` — illustrative synthetic inputs, historical snapshots and the canonical final dry-run report.
+- `docs/data-readiness/14-stage23-dry-run-and-approval-record.md` — design, decision semantics, strict validation, approval boundary and operational safety.
+- `scripts/readiness/update-stage23-4-package-index.sh` — idempotent package-index updater.
+- Boundary: offline evidence composition only. Human approval remains pending; no Kafka records are consumed, no offsets are modified, no objects are published and no pipeline is executed.

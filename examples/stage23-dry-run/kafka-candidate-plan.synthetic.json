@@ -1,0 +1,50 @@
+{
+  "consumer_group": "global-banking-stage23-payment-interval-pipeline",
+  "decision": "CANDIDATES_ONLY",
+  "execution_authorized": false,
+  "execution_enabled": false,
+  "expected_partition_ids": [
+    0
+  ],
+  "interval": {
+    "end_epoch_ms": 1798765200000,
+    "end_utc": "2027-01-01T01:00:00.000Z",
+    "semantics": "[start_utc, end_utc)",
+    "start_epoch_ms": 1798761600000,
+    "start_utc": "2027-01-01T00:00:00.000Z"
+  },
+  "observed_partition_ids": [
+    0
+  ],
+  "partitions": [
+    {
+      "candidate_end_offset_exclusive": 18,
+      "candidate_offset_span": 18,
+      "candidate_range_semantics": "[candidate_start_offset, candidate_end_offset_exclusive)",
+      "candidate_start_offset": 0,
+      "committed_next_offset": null,
+      "end_lookup_found": true,
+      "high_watermark": 25,
+      "low_watermark": 0,
+      "partition": 0,
+      "start_lookup_found": true
+    }
+  ],
+  "reason_codes": [],
+  "selection_semantics": "Kafka offsets_for_times lower-bound candidates only. Exact inclusion must be verified by parsing each record's occurred_at; out-of-order CreateTime values can make timestamp-index candidates incomplete.",
+  "side_effects": {
+    "kafka_offsets_modified": false,
+    "kafka_records_consumed": 0,
+    "objects_published": 0,
+    "pipeline_executed": false
+  },
+  "source_watermark_established": false,
+  "topic": "global-banking.payment.events.stage23.v1",
+  "topic_timestamp_type": "CreateTime",
+  "warnings": [
+    "TIMESTAMP_LOOKUPS_ARE_CANDIDATES_ONLY",
+    "OUT_OF_ORDER_EVENT_TIME_REQUIRES_RECORD_LEVEL_OCCURRED_AT_FILTERING",
+    "SOURCE_WATERMARK_IS_NOT_PROVEN_BY_KAFKA_OFFSETS",
+    "EXECUTION_DISABLED_BY_STAGE23_2_1"
+  ]
+}
