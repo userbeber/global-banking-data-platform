@@ -135,3 +135,47 @@ The sample is expected to return `POLICY_INCOMPLETE` with exit code 2, because t
 ## 9. Acceptance and scope
 
 The Stage 23 acceptance checklist is in `docs/roadmap/stage-23-acceptance-criteria.md`. Passing this foundation package does not complete Stage 23. It establishes a tested policy boundary for subsequent implementation. It does not prove production readiness, a banking business-date contract, exactly-once processing, or a production SLA.
+
+## Stage 23.4 — Dry-run plan and approval record
+
+Stage 23.4 combines supplied readiness evidence, a read-only Kafka interval
+candidate plan and a UTC event-date partition plan into one fingerprinted
+dry-run record.
+
+The dedicated policy, `config/data-readiness/readiness-policy-stage23-synthetic.json`,
+is separate from the original Stage 16 policy and remains `draft`. Freshness
+and allowed-lateness thresholds, owners and approvals must be resolved by
+the responsible business and source owners. Do not invent them.
+
+The builder is offline. It does not connect to Kafka, PostgreSQL,
+SeaweedFS/S3 or Airflow. Files in `examples/stage23-dry-run/` are illustrative
+synthetic evidence, not live Kafka metadata or an authoritative watermark.
+
+Run from the repository root with the project virtual environment active:
+
+    python scripts/readiness/build-stage23-dry-run.py --readiness-evidence examples/stage23-dry-run/readiness-evidence.synthetic.json --kafka-candidate-plan examples/stage23-dry-run/kafka-candidate-plan.synthetic.json --partition-plan examples/stage23-dry-run/event-date-partition-plan.synthetic.json --generated-at-utc "2027-01-02T14:30:00Z" --output examples/stage23-dry-run/dry-run-record.example.json
+
+The output file is created exclusively and is never overwritten. Select a
+new output filename for later runs.
+
+Decision meanings:
+- `BLOCKED`: source, interval, offset or safety evidence is inconsistent.
+- `POLICY_INCOMPLETE`: evidence is consistent, but policy status, thresholds,
+  owners or approvals remain incomplete.
+- `READY_FOR_APPROVAL`: configured readiness checks passed and the record
+  may be submitted for human review. It is not an execution permit.
+
+Every record keeps approval `PENDING`, `execution_authorized=false` and
+`execution_enabled=false`. Kafka timestamp lookups remain candidate offsets;
+they do not prove event-time completeness. UTC event-date partitions are
+not approved banking business dates.
+
+The builder enforces committed-offset alignment as a mandatory Stage 23
+control; a supplied policy cannot disable it. Candidate and partition plans
+are independently reconstructed and compared using strict JSON types.
+The Draft 2020-12 output schema validates the nested readiness, Kafka
+candidate-partition and UTC event-date partition structures, including
+zero-side-effect and non-authorization constraints.
+
+Keep both Airflow DAGs paused. Do not consume records, commit offsets,
+publish objects, enable execution or alter persistent resources in Stage 23.4.

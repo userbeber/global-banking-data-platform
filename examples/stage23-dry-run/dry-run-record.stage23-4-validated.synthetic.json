@@ -1,0 +1,146 @@
+{
+  "approval": {
+    "approval_reference": null,
+    "approved_at_utc": null,
+    "approver_id": null,
+    "requested_for_plan_sha256": "ebea04b22c328fab95b262bdaa3557f7fbff52a9eba06373fe6dcda6275e19eb",
+    "required_for_execution": true,
+    "status": "PENDING"
+  },
+  "decision": "POLICY_INCOMPLETE",
+  "event_date_partition_plan": {
+    "decision": "PARTITIONS_SELECTED",
+    "partition_count": 1,
+    "partitioning": {
+      "business_date_approved": false,
+      "event_time_field": "occurred_at",
+      "key_template": "event_date={partition_date}",
+      "strategy": "UTC_CALENDAR_DAY",
+      "timezone": "UTC"
+    },
+    "partitions": [
+      {
+        "duration_ms": 3600000,
+        "end_epoch_ms": 1798765200000,
+        "end_utc": "2027-01-01T01:00:00.000Z",
+        "partition_date": "2027-01-01",
+        "partition_key": "event_date=2027-01-01",
+        "semantics": "[start_utc, end_utc)",
+        "start_epoch_ms": 1798761600000,
+        "start_utc": "2027-01-01T00:00:00.000Z"
+      }
+    ],
+    "selection_semantics": "Each partition represents the intersection of the requested half-open UTC interval and one UTC calendar day. Segments are ordered, contiguous, non-overlapping, and cover the complete requested interval."
+  },
+  "execution_authorized": false,
+  "execution_enabled": false,
+  "generated_at_utc": "2027-01-02T13:34:12.000Z",
+  "input_sha256": {
+    "environment": "5e6eed35decdeb2c7a3f68bfa8faa6922f9dbfaa5f9b32bb6d7466994b233df4",
+    "kafka_candidate_plan": "5f4e0b0f3685d95530551078eda5f7285cda1dddfb31cfc983fbef111c84af7d",
+    "kafka_config": "f7da6e46e52b3b36bed3b89fb43c9028a4be091e075dbf06183ce6e8bd50fbd7",
+    "partition_plan": "f0cc723630c3fd406a5c3c4b7d06c597e937d58dac47409ee342057962374c37",
+    "policy": "459f173fea81fc5220261bff858647a48bca17f4374b9967203e2b7ad2a5d3f3",
+    "readiness_evidence": "465a0d8d9f00dea4431da54a5b3f460b5b7ed821c86411c7920ea6cd356964d4"
+  },
+  "interval": {
+    "end_utc": "2027-01-01T01:00:00.000Z",
+    "semantics": "[start_utc, end_utc)",
+    "start_utc": "2027-01-01T00:00:00.000Z"
+  },
+  "kafka_candidate_plan": {
+    "decision": "CANDIDATES_ONLY",
+    "partitions": [
+      {
+        "candidate_end_offset_exclusive": 18,
+        "candidate_offset_span": 18,
+        "candidate_range_semantics": "[candidate_start_offset, candidate_end_offset_exclusive)",
+        "candidate_start_offset": 0,
+        "committed_next_offset": null,
+        "end_lookup_found": true,
+        "high_watermark": 25,
+        "low_watermark": 0,
+        "partition": 0,
+        "start_lookup_found": true
+      }
+    ],
+    "selection_semantics": "Kafka offsets_for_times lower-bound candidates only. Exact inclusion must be verified by parsing each record's occurred_at; out-of-order CreateTime values can make timestamp-index candidates incomplete.",
+    "source_watermark_established": false,
+    "topic_timestamp_type": "CreateTime"
+  },
+  "plan_fingerprint_sha256": "ebea04b22c328fab95b262bdaa3557f7fbff52a9eba06373fe6dcda6275e19eb",
+  "policy": {
+    "environment": "local-synthetic-development",
+    "name": "global-banking-payment-readiness-stage23-synthetic",
+    "status": "draft",
+    "version": 1
+  },
+  "readiness_evaluation": {
+    "decision": "POLICY_INCOMPLETE",
+    "execution_authorized": false,
+    "execution_enabled_by_policy": false,
+    "expected_partition_ids": [
+      0
+    ],
+    "interval": {
+      "end_utc": "2027-01-01T01:00:00Z",
+      "semantics": "[start_utc, end_utc)",
+      "start_utc": "2027-01-01T00:00:00Z"
+    },
+    "observed_partition_ids": [
+      0
+    ],
+    "reason_codes": [],
+    "side_effects": {
+      "kafka_offsets_modified": false,
+      "kafka_records_consumed": 0,
+      "objects_published": 0,
+      "pipeline_executed": false
+    },
+    "warnings": [
+      "READINESS_POLICY_NOT_APPROVED",
+      "ALLOWED_LATENESS_THRESHOLD_NOT_CONFIGURED",
+      "MAX_SOURCE_LAG_THRESHOLD_NOT_CONFIGURED"
+    ]
+  },
+  "reason_codes": [],
+  "record_type": "GLOBAL_BANKING_STAGE23_DRY_RUN",
+  "record_version": 1,
+  "side_effects": {
+    "kafka_offsets_modified": false,
+    "kafka_records_consumed": 0,
+    "objects_published": 0,
+    "pipeline_executed": false
+  },
+  "source": {
+    "consumer_group": "global-banking-stage23-payment-interval-pipeline",
+    "event_time_field": "occurred_at",
+    "event_time_timezone": "UTC",
+    "system": "payment-simulator",
+    "topic": "global-banking.payment.events.stage23.v1",
+    "transport": "redpanda-kafka"
+  },
+  "source_watermark_established_by_kafka_offsets": false,
+  "source_watermark_evidence": {
+    "established_by_kafka_offset_lookup": false,
+    "evidence_type": "authoritative_source_event_time_watermark",
+    "independently_verified_by_dry_run": false,
+    "provided_by": "readiness_evidence_input",
+    "timestamp_utc": "2027-01-01T01:10:00Z"
+  },
+  "warnings": [
+    "READINESS_POLICY_NOT_APPROVED",
+    "ALLOWED_LATENESS_THRESHOLD_NOT_CONFIGURED",
+    "MAX_SOURCE_LAG_THRESHOLD_NOT_CONFIGURED",
+    "TIMESTAMP_LOOKUPS_ARE_CANDIDATES_ONLY",
+    "OUT_OF_ORDER_EVENT_TIME_REQUIRES_RECORD_LEVEL_OCCURRED_AT_FILTERING",
+    "SOURCE_WATERMARK_IS_NOT_PROVEN_BY_KAFKA_OFFSETS",
+    "EXECUTION_DISABLED_BY_STAGE23_2_1",
+    "UTC_EVENT_DATE_IS_NOT_AN_APPROVED_BANKING_BUSINESS_DATE",
+    "PARTITION_SELECTION_IS_PLANNING_ONLY",
+    "ALLOWED_LATENESS_OWNER_NOT_ASSIGNED",
+    "ALLOWED_LATENESS_THRESHOLD_NOT_APPROVED",
+    "FRESHNESS_THRESHOLD_OWNER_NOT_ASSIGNED",
+    "FRESHNESS_THRESHOLD_NOT_APPROVED"
+  ]
+}

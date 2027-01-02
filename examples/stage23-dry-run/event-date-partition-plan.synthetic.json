@@ -1,0 +1,45 @@
+{
+  "decision": "PARTITIONS_SELECTED",
+  "execution_authorized": false,
+  "execution_enabled": false,
+  "interval": {
+    "duration_ms": 3600000,
+    "end_epoch_ms": 1798765200000,
+    "end_utc": "2027-01-01T01:00:00.000Z",
+    "semantics": "[start_utc, end_utc)",
+    "start_epoch_ms": 1798761600000,
+    "start_utc": "2027-01-01T00:00:00.000Z"
+  },
+  "partition_count": 1,
+  "partitioning": {
+    "business_date_approved": false,
+    "event_time_field": "occurred_at",
+    "key_template": "event_date={partition_date}",
+    "strategy": "UTC_CALENDAR_DAY",
+    "timezone": "UTC"
+  },
+  "partitions": [
+    {
+      "duration_ms": 3600000,
+      "end_epoch_ms": 1798765200000,
+      "end_utc": "2027-01-01T01:00:00.000Z",
+      "partition_date": "2027-01-01",
+      "partition_key": "event_date=2027-01-01",
+      "semantics": "[start_utc, end_utc)",
+      "start_epoch_ms": 1798761600000,
+      "start_utc": "2027-01-01T00:00:00.000Z"
+    }
+  ],
+  "selection_semantics": "Each partition represents the intersection of the requested half-open UTC interval and one UTC calendar day. Segments are ordered, contiguous, non-overlapping, and cover the complete requested interval.",
+  "side_effects": {
+    "kafka_offsets_modified": false,
+    "kafka_records_consumed": 0,
+    "objects_published": 0,
+    "pipeline_executed": false
+  },
+  "source_watermark_established": false,
+  "warnings": [
+    "UTC_EVENT_DATE_IS_NOT_AN_APPROVED_BANKING_BUSINESS_DATE",
+    "PARTITION_SELECTION_IS_PLANNING_ONLY"
+  ]
+}
