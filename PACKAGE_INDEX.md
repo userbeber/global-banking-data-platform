@@ -71,3 +71,7 @@ Stage 20 separates release approval/publication from Stage 21 deployment. No pro
 - Package: `GLOBAL_BANKING_STAGE_23_2_1_EVENT_TIME_KAFKA_PLANNER.zip`
 - Scope: explicit UTC `occurred_at` to Kafka CreateTime publishing, a synthetic-only Stage 23 topic, and read-only timestamp/offset candidate planning.
 - Candidate offsets are advisory only; event-time completeness, source watermark and execution authorization remain disabled.
+
+### Stage 23.3 — UTC event-date partition selection
+- Scope: pure UTC event-time interval splitting, deterministic `event_date=YYYY-MM-DD` technical partition selection, a JSON Schema, offline CLI, tests, and design documentation.
+- Boundary: planning only. Execution and publication remain disabled; UTC event dates are not approved banking business dates.
