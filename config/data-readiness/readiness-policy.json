@@ -1,0 +1,58 @@
+{
+  "stage": 23,
+  "policy_name": "global-banking-payment-readiness",
+  "policy_version": 1,
+  "policy_status": "draft",
+  "environment": "local-synthetic-development",
+  "source": {
+    "system": "payment-simulator",
+    "transport": "redpanda-kafka",
+    "topic": "global-banking.payment.events.v1",
+    "consumer_group": "global-banking-stage16-payment-pipeline",
+    "event_time_field": "occurred_at",
+    "event_time_timezone": "UTC"
+  },
+  "interval": {
+    "semantics": "[start_utc, end_utc)",
+    "partition_key_template": "event_date={yyyy-mm-dd}",
+    "business_date_status": "not_approved",
+    "note": "UTC event date is a technical development key only; formal banking business-date timezone, calendar and cutoff require business approval."
+  },
+  "completeness": {
+    "evidence_type": "authoritative_source_event_time_watermark",
+    "watermark_must_cover_interval_end": true,
+    "allowed_lateness_seconds": null,
+    "empty_interval_requires_explicit_approval": true
+  },
+  "freshness": {
+    "max_source_lag_seconds": null,
+    "threshold_owner": "to_be_assigned",
+    "threshold_approval": "pending"
+  },
+  "partition_contract": {
+    "partition_set_source": "kafka_topic_metadata",
+    "offset_selection": "offsets_for_times_read_only_plan",
+    "require_committed_offset_at_window_start": true,
+    "offset_end_is_exclusive": true,
+    "retention_gap_behavior": "NO_GO"
+  },
+  "quality": {
+    "schema_id": "payment-event-v1",
+    "require_contract_validation": true,
+    "require_duplicate_event_id_check": true,
+    "require_currency_grain_reconciliation": true
+  },
+  "execution": {
+    "enabled": false,
+    "requires_human_approval": true,
+    "approval_reference_required": true,
+    "max_messages_per_run": 10,
+    "automatic_retries_for_publish_or_consume": 0
+  },
+  "publication": {
+    "deterministic_partition_keys_required": true,
+    "atomic_commit_manifest_required": true,
+    "replace_or_merge_semantics": "not_implemented",
+    "idempotency_status": "not_approved_for_execution"
+  }
+}

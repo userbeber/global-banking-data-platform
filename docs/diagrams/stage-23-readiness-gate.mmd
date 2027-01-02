@@ -1,0 +1,14 @@
+flowchart TD
+    A[Source events in Kafka] --> B[Read-only topic and partition metadata]
+    B --> C[Timestamp-to-offset interval plan]
+    C --> D[Source event-time watermark]
+    D --> E{Completeness and lateness pass?}
+    E -- No --> N[NO-GO: wait / investigate]
+    E -- Yes --> F{Freshness SLO configured and pass?}
+    F -- No --> N
+    F -- Yes --> G{All partitions retained and offsets aligned?}
+    G -- No --> N
+    G -- Yes --> H[READY FOR REVIEW]
+    H --> I{Human authorization implemented and approved?}
+    I -- No --> J[Remain paused / planning only]
+    I -- Yes --> K[Future controlled execution gate]
