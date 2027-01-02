@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.global-banking.example/data-readiness/kafka-interval-candidate-plan/v1",
+  "title": "Stage 23 Kafka Interval Candidate Plan",
+  "description": "Read-only Kafka timestamp lookup evidence. Candidate offsets are not execution authorization or proof of event-time completeness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "execution_authorized",
+    "execution_enabled",
+    "topic",
+    "consumer_group",
+    "topic_timestamp_type",
+    "interval",
+    "expected_partition_ids",
+    "observed_partition_ids",
+    "partitions",
+    "reason_codes",
+    "warnings",
+    "selection_semantics",
+    "source_watermark_established",
+    "side_effects"
+  ],
+  "properties": {
+    "decision": {"enum": ["CANDIDATES_ONLY", "BLOCKED"]},
+    "execution_authorized": {"const": false},
+    "execution_enabled": {"const": false},
+    "topic": {"const": "global-banking.payment.events.stage23.v1"},
+    "consumer_group": {"type": "string", "minLength": 1},
+    "topic_timestamp_type": {"type": "string"},
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_utc", "end_utc", "semantics", "start_epoch_ms", "end_epoch_ms"],
+      "properties": {
+        "start_utc": {"type": "string", "format": "date-time"},
+        "end_utc": {"type": "string", "format": "date-time"},
+        "semantics": {"const": "[start_utc, end_utc)"},
+        "start_epoch_ms": {"type": "integer", "minimum": 0},
+        "end_epoch_ms": {"type": "integer", "minimum": 1}
+      }
+    },
+    "expected_partition_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 1, "uniqueItems": true},
+    "observed_partition_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true},
+    "partitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["partition", "low_watermark", "high_watermark", "committed_next_offset", "start_lookup_found", "end_lookup_found", "candidate_start_offset", "candidate_end_offset_exclusive", "candidate_offset_span", "candidate_range_semantics"],
+        "properties": {
+          "partition": {"type": "integer", "minimum": 0},
+          "low_watermark": {"type": "integer", "minimum": 0},
+          "high_watermark": {"type": "integer", "minimum": 0},
+          "committed_next_offset": {"type": ["integer", "null"], "minimum": 0},
+          "start_lookup_found": {"type": "boolean"},
+          "end_lookup_found": {"type": "boolean"},
+          "candidate_start_offset": {"type": "integer", "minimum": 0},
+          "candidate_end_offset_exclusive": {"type": "integer", "minimum": 0},
+          "candidate_offset_span": {"type": "integer", "minimum": 0},
+          "candidate_range_semantics": {"const": "[candidate_start_offset, candidate_end_offset_exclusive)"}
+        }
+      }
+    },
+    "reason_codes": {"type": "array", "items": {"type": "object", "required": ["code", "message"], "properties": {"code": {"type": "string"}, "message": {"type": "string"}}}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "selection_semantics": {"type": "string", "minLength": 1},
+    "source_watermark_established": {"const": false},
+    "side_effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kafka_records_consumed", "kafka_offsets_modified", "objects_published", "pipeline_executed"],
+      "properties": {
+        "kafka_records_consumed": {"const": 0},
+        "kafka_offsets_modified": {"const": false},
+        "objects_published": {"const": 0},
+        "pipeline_executed": {"const": false}
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "environment": "local-wsl2",
+  "data_classification": "synthetic_only",
+  "readiness_evaluator": "offline_evidence_only",
+  "kafka_probe": "read_only_metadata_and_offsets",
+  "execution_enabled": false,
+  "publication_enabled": false,
+  "airflow_dags_must_remain_paused": true,
+  "protected_resources": [
+    "bank-postgres",
+    "bank-postgres-data",
+    "gbg-redpanda-data",
+    "gbg-seaweedfs-data",
+    "infra/local/.env"
+  ]
+}

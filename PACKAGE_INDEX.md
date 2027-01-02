@@ -61,3 +61,13 @@ Stage 20 separates release approval/publication from Stage 21 deployment. No pro
 - Package: `GLOBAL_BANKING_STAGE_22_ORCHESTRATION.zip`
 - Scope: Apache Airflow 3.4.1 local orchestration, TaskFlow DAGs, data-readiness sensor, bounded retries/parameters, deployment scripts and backfill planning boundary.
 - Uses a separate ignored Airflow venv and local SQLite metadata; AWS remains disabled.
+
+## Stage 23 — Data Readiness and Controlled Pipeline Execution
+- Package: `GLOBAL_BANKING_STAGE_23_DATA_READINESS.zip`
+- Scope: readiness evidence contract, UTC interval validation, source-watermark completeness, Kafka partition/offset evidence validation, policy-driven freshness gates and offline evaluation.
+- Execution and publication remain disabled until thresholds, business-date semantics, partition-aware consumption and idempotent publication are approved and tested.
+
+### Stage 23.2.1 — Kafka event-time and interval planning
+- Package: `GLOBAL_BANKING_STAGE_23_2_1_EVENT_TIME_KAFKA_PLANNER.zip`
+- Scope: explicit UTC `occurred_at` to Kafka CreateTime publishing, a synthetic-only Stage 23 topic, and read-only timestamp/offset candidate planning.
+- Candidate offsets are advisory only; event-time completeness, source watermark and execution authorization remain disabled.

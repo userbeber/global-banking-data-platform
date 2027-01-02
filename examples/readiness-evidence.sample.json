@@ -1,0 +1,24 @@
+{
+  "source_system": "payment-simulator",
+  "topic": "global-banking.payment.events.v1",
+  "consumer_group": "global-banking-stage16-payment-pipeline",
+  "interval": {
+    "start_utc": "2027-01-01T00:00:00Z",
+    "end_utc": "2027-01-01T01:00:00Z"
+  },
+  "evaluated_at_utc": "2027-01-01T01:10:00Z",
+  "source_watermark_utc": "2027-01-01T01:05:00Z",
+  "latest_event_time_utc": "2027-01-01T00:58:00Z",
+  "expected_partition_ids": [0],
+  "partitions": [
+    {
+      "partition": 0,
+      "low_watermark": 0,
+      "high_watermark": 25,
+      "committed_next_offset": 10,
+      "interval_start_offset": 10,
+      "interval_end_offset": 18
+    }
+  ],
+  "evidence_note": "Illustrative synthetic metadata only. Not collected from the live cluster and not an execution instruction."
+}

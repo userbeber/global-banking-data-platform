@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> PLANNED
+    PLANNED --> AUTHORIZED: exact interval approval
+    AUTHORIZED --> RUNNING: acquire partition lock
+    RUNNING --> STAGED: write isolated outputs
+    STAGED --> PUBLISHED: validate and commit manifest
+    RUNNING --> FAILED: processing failure
+    STAGED --> FAILED: validation failure
+    FAILED --> PLANNED: reviewed retry / new attempt
+    PUBLISHED --> [*]

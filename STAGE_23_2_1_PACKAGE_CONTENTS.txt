@@ -1,0 +1,22 @@
+GLOBAL BANKING — STAGE 23.2.1 PACKAGE CONTENTS
+
+config/data-readiness/stage23-kafka.json
+schemas/kafka-interval-candidate-plan.schema.json
+src/global_banking_readiness/event_time.py
+src/global_banking_readiness/kafka_interval.py
+src/global_banking_readiness/publisher.py
+src/global_banking_readiness/kafka_config.py
+scripts/readiness/plan-kafka-interval.py
+scripts/readiness/publish-stage23-event.py
+scripts/readiness/create-stage23-topic.sh
+scripts/readiness/update-stage23-2-1-package-index.sh
+tests/test_stage23_event_time_and_kafka_planning.py
+docs/data-readiness/10-kafka-event-time-and-explicit-publishing.md
+docs/data-readiness/11-read-only-kafka-interval-candidate-planning.md
+docs/data-readiness/12-stage23-kafka-config-and-operational-boundaries.md
+README_STAGE_23_2_1.md
+STAGE_23_2_1_PACKAGE_CONTENTS.txt
+
+This is an additive source overlay. It does not include secrets, private .env,
+virtual environments, Airflow home, SQLite metadata, local banking data or
+runtime artifacts.

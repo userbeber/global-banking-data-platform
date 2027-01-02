@@ -1,0 +1,35 @@
+GLOBAL BANKING GROUP — STAGE 23 PACKAGE CONTENTS
+Package: GLOBAL_BANKING_STAGE_23_DATA_READINESS.zip
+Package type: Additive repository overlay; Stage 23.1 foundation
+
+README_STAGE_23.md
+STAGE_23_PACKAGE_CONTENTS.txt
+config/data-readiness/readiness-policy.json
+config/data-readiness/environments/local.json
+src/global_banking_readiness/__init__.py
+src/global_banking_readiness/policy.py
+scripts/readiness/evaluate-readiness.py
+scripts/readiness/update-package-index.sh
+schemas/readiness-evidence.schema.json
+examples/readiness-evidence.sample.json
+tests/test_stage23_data_readiness.py
+docs/adr/0024-data-readiness-and-controlled-execution.md
+docs/data-readiness/01-stage-23-scope-and-control-objectives.md
+docs/data-readiness/02-readiness-evidence-contract.md
+docs/data-readiness/03-freshness-completeness-and-lateness.md
+docs/data-readiness/04-event-time-interval-and-partition-contract.md
+docs/data-readiness/05-execution-authorization-and-dry-run.md
+docs/data-readiness/06-idempotent-publication-and-manifest-lifecycle.md
+docs/data-readiness/07-quality-reconciliation-and-observability.md
+docs/data-readiness/08-local-installation-and-safe-operations.md
+docs/data-readiness/09-stage-23-implementation-sequence.md
+docs/diagrams/stage-23-readiness-gate.mmd
+docs/diagrams/stage-23-publication-lifecycle.mmd
+docs/roadmap/stage-23-acceptance-criteria.md
+
+Safety properties:
+- No private environment files, credentials or passwords.
+- No .venv or Airflow virtual environment/home.
+- No SQLite metadata database, generated outputs or local artifacts.
+- No code path that consumes Kafka records or triggers Airflow.
+- Execution and publication are explicitly disabled in the draft policy.
